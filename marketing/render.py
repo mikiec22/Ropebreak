@@ -68,7 +68,7 @@ async def main():
         pg=await b.new_page(viewport={'width':1200,'height':675})
         for name,spec in specs.items():
             open('/tmp/rb_card.html','w').write(page(spec))
-            await pg.goto('file:///tmp/social/t.html'); await pg.wait_for_timeout(400)
+            await pg.goto('file:///tmp/rb_card.html'); await pg.wait_for_timeout(400)
             await pg.screenshot(path=os.path.join(OUT,name+'.png'))
         await b.close()
 asyncio.run(main())
