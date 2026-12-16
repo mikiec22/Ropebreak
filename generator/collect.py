@@ -1,0 +1,35 @@
+import json, os, re
+from events_cfg import EVENTS
+from titles_cfg import TITLES
+from parse_wt import results, rumble
+from parse_titles import reigns
+from export import cache_raw
+RED=json.load(open('raw/redirects.json'))
+def wt(pg):
+    pg=RED.get(pg,pg); p=cache_raw(pg)
+    return open(p,encoding='utf-8').read() if os.path.exists(p) else None
+ev={}
+for eid,name,pg,kind,tier in EVENTS:
+    t=wt(pg)
+    if not t: print('nofile',pg); continue
+    if kind=='rumble':
+        r=rumble(t)
+        for k,v in r.items():
+            if k.startswith('men') and len(v)>=20: ev[eid+'m']={'name':name,'kind':'rumble_m','tier':tier,'p':v}
+            if k.startswith('women') and len(v)>=20: ev[eid+'w']={'name':name.replace('Royal Rumble',"women's Royal Rumble"),'kind':'rumble_w','tier':tier,'p':v}
+        r2=results(t)
+        if r2: ev[eid+'card']={'name':name.replace('the ','')+' event','kind':'card','tier':2,'p':r2}
+    else:
+        r=results(t)
+        ev[eid]={'name':name,'kind':'card','tier':tier,'p':r}
+tit={}
+import hashlib
+for tid,name,pg,tier in TITLES:
+    if not os.path.exists(os.path.join('raw/pages',hashlib.md5(pg.encode()).hexdigest()+'.html')): continue
+    r=reigns(pg)
+    if r: tit[tid]={'name':name,'tier':tier,'r':r}
+json.dump({'events':ev,'titles':tit},open('raw/collected.json','w'))
+for k,v in list(ev.items()):
+    if len(v['p'])<8: print('SMALL',k,len(v['p']))
+print('events',len(ev),'titles',len(tit))
+print({k:len(v['p']) for k,v in ev.items() if k.startswith(('rr','wm1','wm4'))})
