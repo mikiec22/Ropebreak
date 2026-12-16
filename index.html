@@ -53,6 +53,53 @@ header .wrap{display:flex;align-items:center;justify-content:space-between;gap:1
   <button class="hbtn" id="howBtn">How to play</button>
  </div>
 </header>
+<style>
+#homeSec{display:none;background:var(--night);color:#fff;padding:18px 0 26px}
+body.home #homeSec{display:block}
+body.home .game,body.home main.play,body.home #resSec,body.home #ppvSec{display:none!important}
+.hero{display:grid;gap:6px;margin-bottom:16px}
+.hero h2{margin:0;font:400 clamp(17px,5vw,24px)/1.35 'Press Start 2P',monospace;color:var(--gold);text-shadow:3px 3px 0 #a61e1e}
+.hero p{margin:0;color:#c9d6e3;font-size:16px}
+.games{display:grid;gap:12px}
+@media(min-width:720px){.games{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.gcard{display:grid;grid-template-rows:auto auto 1fr auto auto;gap:8px;background:#0a1420;border:3px solid #2c4a68;border-radius:8px;padding:16px;text-align:left;color:#fff;font:inherit;cursor:pointer;min-height:44px}
+.gcard:hover,.gcard:focus-visible{border-color:var(--gold)}
+.gcard .tag{justify-self:start;font:400 10px 'Press Start 2P',monospace;padding:6px 8px;border-radius:3px;background:var(--gold);color:#1a1300}
+.gcard.sm .tag{background:#e03131;color:#fff}.gcard.sm{border-color:#5c2430}
+.gcard.pv .tag{background:#4dabf7;color:#04121f}.gcard.pv{border-color:#1e4a6e}
+.gcard h3{margin:2px 0 0;font:800 22px/1.15 Barlow}
+.gcard p{margin:0;color:#b9c8d8;font-size:15px;line-height:1.45}
+.gcard .meta{font-size:13px;color:#8aa0b6}
+.gcard .st{font-weight:700;font-size:14px;color:var(--gold)}
+.gcard .playb{justify-self:stretch;text-align:center;background:var(--gold);color:#1a1300;border-bottom:4px solid #c99700;border-radius:6px;padding:12px;font:400 12px 'Press Start 2P',monospace}
+.gcard.sm .playb{background:#e03131;color:#fff;border-bottom-color:#9b1c1c}
+.gcard.pv .playb{background:#4dabf7;color:#04121f;border-bottom-color:#1c7ed6}
+.homecd{margin:14px 0 0;color:#8aa0b6;font-size:14px}
+.backhome{background:none;border:0;color:#9fb3c8;font:600 14px Barlow;padding:10px 0 0;min-height:44px;cursor:pointer}
+.backhome:hover{color:var(--gold)}
+.logo{cursor:pointer}
+/* frame the PPV game like the ring */
+#ppvSec .pvframe{border:4px solid #000;outline:2px solid #2c4a68;border-radius:8px;padding:12px;margin-top:14px;background:light-dark(#e6ebf1,#0d1b2a)}
+#ppvSec .pvframe .pvtop{margin-top:0}
+</style>
+<section id="homeSec" aria-label="Choose a game">
+ <div class="wrap">
+  <div class="hero"><h2>PICK YOUR MATCH</h2><p>Take a break. Get between the ropes. Three free wrestling trivia games, new every night at midnight Eastern.</p></div>
+  <div class="games">
+   <button class="gcard" data-go="daily"><span class="tag">DAILY</span><h3>The Daily Card</h3>
+    <p>7 rounds. Name one wrestler who fits each question before the 35-second clock runs out. Obvious picks build a little momentum; deep cuts are big high-flying moves. Fill the meter for the 1-2-3.</p>
+    <span class="meta">About 5 minutes · leaderboard</span><span class="st" id="hsDaily"></span><span class="playb">PLAY DAILY</span></button>
+   <button class="gcard sm" data-go="bk"><span class="tag">SMARK</span><h3>Smark Mode</h3>
+    <p>7 harder questions for real smarks: forgotten Rumble entrants, old title histories, Hall of Fame classes and deep-cut crossovers. Same ring, same clock.</p>
+    <span class="meta">For die-hards · leaderboard</span><span class="st" id="hsSmark"></span><span class="playb">PLAY SMARK</span></button>
+   <button class="gcard pv" data-go="ppv"><span class="tag">PPV</span><h3>Name That PPV</h3>
+    <p>See up to 3 matches from a WWE pay-per-view or premium live event, 1990 to today, from WrestleMania to In Your House. Name the event and the year. 5 events a night.</p>
+    <span class="meta">About 3 minutes · 15 points max</span><span class="st" id="hsPpv"></span><span class="playb">PLAY PPV</span></button>
+  </div>
+  <p class="homecd" id="homeCd"></p>
+ </div>
+</section>
+
 
 <style>
 .game{background:var(--night);color:#fff;padding-bottom:14px}
@@ -99,6 +146,7 @@ header .wrap{display:flex;align-items:center;justify-content:space-between;gap:1
 </style>
 <section class="game">
  <div class="wrap">
+  <button class="backhome" id="backHome" type="button">◂ All games</button>
   <div class="modes" role="tablist"><button id="mDaily" class="on" data-m="daily" role="tab">DAILY</button><button id="mBk" class="bk" data-m="bk" role="tab">SMARK</button><button id="mPpv" class="pv" role="tab">PPV</button></div>
   <div class="acctbar"><button id="lbBtn">LEADERBOARD</button><button id="acctBtn">SIGN IN</button></div>
   <div class="sb">
@@ -170,6 +218,7 @@ body.ppvmode .game{padding-bottom:12px}
 .pvrow .y{font:400 12px 'Press Start 2P',monospace;text-align:right;grid-row:span 2;align-self:center}
 </style>
 <section class="wrap play" id="ppvSec" aria-label="Name that PPV">
+ <div class="pvframe">
  <div class="pvtop">
   <h2>NAME THAT PPV</h2>
   <p>Three matches from one WWE pay-per-view or premium live event, 1990 to today. Name the event <b>and</b> the year. Each wrong guess unlocks another match.</p>
@@ -195,6 +244,7 @@ body.ppvmode .game{padding-bottom:12px}
   <div class="stats" id="pvStats"></div>
   <p class="alt" id="pvNext"></p>
  </div>
+</div>
 </section>
 
 <main class="wrap play">
@@ -873,7 +923,6 @@ function setMode(m){
 }
 $('mDaily').onclick=()=>setMode('daily');$('mBk').onclick=()=>setMode('bk');
 window.addEventListener('hashchange',()=>{const m=location.hash==='#smark'?'bk':'daily';if(m!==MODE&&!(G&&G.p&&G.p.live))setMode(m)});
-if(!store.get('stats:daily')&&!store.get('stats'))try{$('how').showModal()}catch(e){}
 setMode(location.hash==='#smark'?'bk':(store.get('mode')||'daily'));
 initBackend();
 }
@@ -966,7 +1015,34 @@ function leave(){document.body.classList.remove('ppvmode');btn.classList.remove(
 btn.onclick=enter;['mDaily','mBk'].forEach(id=>$(id).addEventListener('click',leave));
 new MutationObserver(()=>{btn.disabled=$('mDaily').disabled}).observe($('mDaily'),{attributes:true,attributeFilter:['disabled']});
 let last=null;try{last=localStorage.getItem('ropebreak:lastmode')}catch(e){}
-if(window.__startHash==='#ppv'||(!window.__startHash&&last==='ppv'))enter();
+
+}
+</script>
+<script>
+// ===== HOME SCREEN: pick a game
+{
+const $=id=>document.getElementById(id);
+const TZ='America/New_York';
+const today=new Intl.DateTimeFormat('en-CA',{timeZone:TZ,year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());
+const get=k=>{try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}};
+function status(){
+ const pts=r=>r.reduce((a,x)=>a+(x.td?7:0)+(x.fg?3:0),0);
+ const d=get('ropebreak:v1:day:daily:'+today),s=get('ropebreak:v1:day:bk:'+today),p=get('ropebreak:ppv:v1:day:'+today);
+ $('hsDaily').textContent=d?`Played today: ${pts(d)} pts`:"Tonight's card is ready";
+ $('hsSmark').textContent=s?`Played today: ${pts(s)} pts`:"Tonight's card is ready";
+ $('hsPpv').textContent=p?`Played today: ${p.reduce((a,x)=>a+x.pts,0)}/15`:'5 new events are ready';
+}
+function home(){status();document.body.classList.add('home');document.body.classList.remove('ppvmode');$('pnum').textContent='Daily wrestling trivia';scrollTo({top:0})}
+function go(m){document.body.classList.remove('home');$(m==='ppv'?'mPpv':m==='bk'?'mBk':'mDaily').click();scrollTo({top:0})}
+document.querySelectorAll('.gcard').forEach(b=>b.addEventListener('click',()=>go(b.dataset.go)));
+document.querySelector('.logo').addEventListener('click',()=>{if(!(document.getElementById('mDaily').disabled))home()});
+const bh=$('backHome');if(bh)bh.addEventListener('click',()=>{if(!$('mDaily').disabled)home()});
+new MutationObserver(()=>{if(bh)bh.disabled=$('mDaily').disabled}).observe($('mDaily'),{attributes:true,attributeFilter:['disabled']});
+setInterval(()=>{const p=Object.fromEntries(new Intl.DateTimeFormat('en-US',{timeZone:TZ,hourCycle:'h23',hour:'2-digit',minute:'2-digit'}).formatToParts(new Date()).map(x=>[x.type,+x.value]));
+ const m=1440-(p.hour*60+p.minute);$('homeCd').textContent=`New games in ${Math.floor(m/60)}h ${String(m%60).padStart(2,'0')}m`},1000);
+// open the home screen unless a link points straight at a game
+const h=window.__startHash||'';
+if(h==='#smark')go('bk');else if(h==='#ppv')go('ppv');else if(h==='#daily')go('daily');else home();
 }
 </script>
 </body>
