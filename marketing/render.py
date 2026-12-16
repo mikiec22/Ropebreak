@@ -71,4 +71,4 @@ async def main():
             await pg.goto('file:///tmp/rb_card.html'); await pg.wait_for_timeout(400)
             await pg.screenshot(path=os.path.join(OUT,name+'.png'))
         await b.close()
-asyncio.run(main())
+if __name__=="__main__": asyncio.run(main())
