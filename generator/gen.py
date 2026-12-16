@@ -172,7 +172,9 @@ for a, ts in AL.items():
     if len(ts) == 1 and len(a) >= 3: alias_of[ts[0]].add(a)
 # hand-curated nicknames from the written questions (Stone Cold, JBL, HBK, Taker...)
 HAND = collections.defaultdict(set)
-for m in re.finditer(r'([^;`|]+)\|[1-5]\|([^;`]+)', open(__import__('pathlib').Path(__file__).resolve().parent.parent/'index.html',encoding='utf-8').read()):
+_src = open(__import__('pathlib').Path(__file__).resolve().parent.parent/'index.html',encoding='utf-8').read()
+_src = _src[_src.find('const CATS=['):_src.find('const EXTRA=')]
+for m in re.finditer(r'([^;`|]+)\|[1-5]\|([^;`]+)', _src):
     for a in m.group(2).split(','): HAND[m.group(1).strip().lower()].add(a.strip())
 EXTRA_NICK = {'John Bradshaw Layfield': ['JBL', 'Bradshaw'], 'Stone Cold Steve Austin': ['Stone Cold', 'Austin', 'Steve Austin'], 'The Undertaker': ['Taker', 'Undertaker'],
               'Shawn Michaels': ['HBK'], 'Triple H': ['HHH', 'Hunter Hearst Helmsley'], 'Chris Jericho': ['Y2J'], 'Rob Van Dam': ['RVD'], 'Randy Savage': ['Macho Man'],

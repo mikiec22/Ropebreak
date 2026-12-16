@@ -12,6 +12,7 @@ def get(url):
 def page(title):
     f=os.path.join(CACHE,hashlib.md5(title.encode()).hexdigest()+'.html')
     if os.path.exists(f): return open(f,encoding='utf-8').read()
+    if os.environ.get('RB_OFFLINE'): return None
     h=get('https://en.wikipedia.org/api/rest_v1/page/html/'+urllib.parse.quote(title.replace(' ','_'),safe=''))
     time.sleep(1.2)
     if h is None: return None

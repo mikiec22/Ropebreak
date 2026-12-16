@@ -27,7 +27,16 @@ import hashlib
 for tid,name,pg,tier in TITLES:
     if not os.path.exists(os.path.join('raw/pages',hashlib.md5(pg.encode()).hexdigest()+'.html')): continue
     r=reigns(pg)
-    if r: tit[tid]={'name':name,'tier':tier,'r':r}
+    if not r: continue
+    # add champions crowned since the cached page was saved, from the weekly wikitext export
+    from parse_wt_titles import reigns_wt
+    w=wt(pg)
+    if w:
+        have={(x[0],rr['y']) for rr in r for x in rr['p']}
+        for rr in reigns_wt(w):
+            if rr['y'] and rr['y']>=max((x['y'] or 0) for x in r)-1 and not all((x[0],rr['y']) in have for x in rr['p']):
+                r.append(rr)
+    tit[tid]={'name':name,'tier':tier,'r':r}
 json.dump({'events':ev,'titles':tit},open('raw/collected.json','w'))
 for k,v in list(ev.items()):
     if len(v['p'])<8: print('SMALL',k,len(v['p']))

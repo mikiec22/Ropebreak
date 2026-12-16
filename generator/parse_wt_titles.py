@@ -11,9 +11,9 @@ def sortname_to_link(t):
         return '[[%s|%s]]'%(tgt,disp)
     return re.sub(r'\{\{\s*sortname\s*\|([^{}]*)\}\}',f,t,flags=re.I)
 def reigns_wt(wt):
-    wt=strip_refs(wt); out=[]
+    wt=sortname_to_link(strip_refs(wt)); out=[]
     for chunk in re.split(r'\{\{\s*PWtitlereign',wt)[1:]:
-        m=re.search(r'\|\s*champion\s*=(.*?)(?=\n\s*\|\s*\w+\s*=|\}\})',chunk,flags=re.S)
+        m=re.search(r'\|\s*champion\s*=(.*?)(?=\n\s*\||\n\s*\}\})',chunk,flags=re.S)
         if not m: continue
         ch=sortname_to_link(m.group(1))
         ppl=links(ch,drop_with=True)

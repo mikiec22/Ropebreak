@@ -1,3 +1,4 @@
+import os
 import json, urllib.request, urllib.parse, re, time
 UA="RopebreakTriviaBuilder/0.1 (trivia question generator)"
 def sparql(q):
@@ -5,16 +6,16 @@ def sparql(q):
     data=urllib.parse.urlencode({'query':q}).encode()
     for i in range(5):
         try: return json.load(urllib.request.urlopen(urllib.request.Request(u,data=data,headers={'User-Agent':UA,'Accept':'application/sparql-results+json','Content-Type':'application/x-www-form-urlencoded'}),timeout=120))['results']['bindings']
-        except Exception as e: print('sparql err',e); time.sleep(15*(i+1))
+        except Exception as e: print('sparql err',e); time.sleep(65)
     return []
 if __name__=="__main__":
     W=json.load(open('raw/wrestlers.json'))
     T=json.load(open('raw/alltargets.json'))
-    out={}
+    out=json.load(open('raw/resolved.json')) if os.path.exists('raw/resolved.json') else {}
     for t in T:
         if t in W: out[t]={'title':t,'human':True,'wrestler':True,'links':W[t]['links'],'label':W[t]['label']}
     rest=[t for t in T if t not in out]
-    print('direct',len(out),'rest',len(rest))
+    print('known',len(out),'new to look up',len(rest))
     # direct article lookup for the rest (non-wrestler humans, teams, wrestlers without occupation)
     for i in range(0,len(rest),150):
         b=rest[i:i+150]

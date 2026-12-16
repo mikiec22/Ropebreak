@@ -1,7 +1,10 @@
 import json, time
 from resolve2 import sparql
 G=json.load(open('genq_people.json'))
-out={}
+import os
+out=json.load(open('raw/birth.json')) if os.path.exists('raw/birth.json') else {}
+G=[g for g in G if g not in out]
+print('birthplaces to look up',len(G))
 for i in range(0,len(G),120):
     b=G[i:i+120]; vals=' '.join('"%s"@en'%x.replace('\\','\\\\').replace('"','\\"') for x in b)
     q='''SELECT ?name ?cl ?stl ?by WHERE { VALUES ?name {%s}
