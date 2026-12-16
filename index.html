@@ -205,6 +205,9 @@ body.ppvmode #ppvSec{display:block}
 body.ppvmode .game .sb,body.ppvmode .game .screen,body.ppvmode .game .q,body.ppvmode .game .acctbar,body.ppvmode main.play,body.ppvmode #resSec{display:none!important}
 body.ppvmode .game{padding-bottom:12px}
 .modes button.pv.on{background:#4dabf7;color:#04121f;border-color:#4dabf7}
+.modes button.pv:not(.on):not(:disabled){color:#fff;animation:pvPulse 2.8s ease-in-out infinite}
+@keyframes pvPulse{0%,100%{border-color:#1c7ed6;box-shadow:0 0 0 0 rgba(77,171,247,0);color:#9fd2ff}50%{border-color:#e7f5ff;box-shadow:0 0 14px 3px rgba(77,171,247,.65);color:#fff}}
+@media (prefers-reduced-motion:reduce){.modes button.pv:not(.on){animation:none;border-color:#4dabf7}}
 .pvtop{background:var(--night);color:#fff;border:2px solid #2c4a68;border-radius:6px;padding:14px;margin-top:14px}
 .pvtop h2{margin:0;font:400 clamp(15px,4.4vw,20px)/1.4 'Press Start 2P',monospace;color:var(--gold);text-shadow:2px 2px 0 #a61e1e}
 .pvtop p{margin:8px 0 0;color:#c9d6e3;font-size:15px}
