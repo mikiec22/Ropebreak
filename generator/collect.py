@@ -5,9 +5,12 @@ from parse_wt import results, rumble
 from parse_titles import reigns
 from export import cache_raw
 RED=json.load(open('raw/redirects.json'))
-def wt(pg):
+def wt(pg,hops=0):
     pg=RED.get(pg,pg); p=cache_raw(pg)
-    return open(p,encoding='utf-8').read() if os.path.exists(p) else None
+    if not os.path.exists(p): return None
+    t=open(p,encoding='utf-8').read()
+    m=re.match(r'\s*#REDIRECT\s*\[\[([^\]#|]+)',t,flags=re.I)   # follow "List of X" -> "X#Reigns" redirects
+    return wt(m.group(1).strip(),hops+1) if m and hops<3 else t
 ev={}
 for eid,name,pg,kind,tier in EVENTS:
     t=wt(pg)
@@ -25,13 +28,16 @@ for eid,name,pg,kind,tier in EVENTS:
 tit={}
 import hashlib
 for tid,name,pg,tier in TITLES:
-    if not os.path.exists(os.path.join('raw/pages',hashlib.md5(pg.encode()).hexdigest()+'.html')): continue
-    r=reigns(pg)
-    if not r: continue
-    # add champions crowned since the cached page was saved, from the weekly wikitext export
     from parse_wt_titles import reigns_wt
     w=wt(pg)
-    if w:
+    has_html=os.path.exists(os.path.join('raw/pages',hashlib.md5(pg.encode()).hexdigest()+'.html'))
+    r=reigns(pg) if has_html else []
+    if not r:
+        # no saved HTML copy (or it parsed empty): use the weekly wikitext export on its own
+        r=reigns_wt(w) if w else []
+        if len(r)<3: print('notitle',tid,pg); continue
+    elif w:
+        # add champions crowned since the cached page was saved, from the weekly wikitext export
         have={(x[0],rr['y']) for rr in r for x in rr['p']}
         for rr in reigns_wt(w):
             if rr['y'] and rr['y']>=max((x['y'] or 0) for x in r)-1 and not all((x[0],rr['y']) in have for x in rr['p']):

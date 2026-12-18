@@ -175,7 +175,7 @@ def gtier(p):
 
 def strip_dab(t): return re.sub(r'\s*\([^)]*\)$', '', t).strip()
 # names where the most-used link text is an old gimmick name rather than the name fans know
-DISPLAY_FIX = {'Chris Candido': 'Chris Candido'}
+DISPLAY_FIX = {'Chris Candido': 'Chris Candido', 'Pac (wrestler)': 'Neville (PAC)', 'Mike Santana': 'Cruz Montana'}
 def display(p):
     if p in DISPLAY_FIX: return DISPLAY_FIX[p]
     c = texts.get(p)
