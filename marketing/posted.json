@@ -10,10 +10,123 @@
   "Member of the Spirit Squad",
   "Held the NXT Championship",
   "Wrestled The Rock at WrestleMania",
-  "Held the original WWE Women's Championship (1956–2010)"
+  "Entered the 2001 men's Royal Rumble match"
  ],
  "pending_reveal": {
   "event": "WrestleMania 22 (2006)",
   "posted_on": "2026-12-23"
- }
+ },
+ "chain": [
+  {
+   "date": "2026-12-16",
+   "slot": "evening",
+   "kind": "ppv_teaser",
+   "ref": "No Way Out (2000)",
+   "status": "sent"
+  },
+  {
+   "date": "2026-12-17",
+   "slot": "morning",
+   "kind": "recap",
+   "ref": "Wrestled The Rock at WrestleMania",
+   "status": "sent"
+  },
+  {
+   "date": "2026-12-17",
+   "slot": "evening",
+   "kind": "reveal+trivia",
+   "ref": "No Way Out (2000)",
+   "question_id": "tp_wwe_ic",
+   "question": "Held both the WWE Championship and the Intercontinental title",
+   "status": "sent"
+  },
+  {
+   "date": "2026-12-18",
+   "slot": "morning",
+   "kind": "answers",
+   "question_id": "tp_wwe_ic",
+   "note": "the 7:17 am post was off-topic and deleted by the owner; replaced with the answers post",
+   "status": "pending"
+  },
+  {
+   "date": "2026-12-18",
+   "slot": "evening",
+   "kind": "trivia",
+   "question_id": "e_rr2001m",
+   "question": "Entered the 2001 men's Royal Rumble match",
+   "status": "scheduled"
+  },
+  {
+   "date": "2026-12-19",
+   "slot": "morning",
+   "kind": "answers",
+   "question_id": "e_rr2001m"
+  },
+  {
+   "date": "2026-12-19",
+   "slot": "evening",
+   "kind": "ppv_teaser",
+   "ref": "Survivor Series (1998)",
+   "status": "scheduled"
+  },
+  {
+   "date": "2026-12-20",
+   "slot": "morning",
+   "kind": "ppv_nudge",
+   "ref": "Survivor Series (1998)"
+  },
+  {
+   "date": "2026-12-20",
+   "slot": "evening",
+   "kind": "reveal+daily_promo",
+   "ref": "Survivor Series (1998)",
+   "status": "scheduled"
+  },
+  {
+   "date": "2026-12-21",
+   "slot": "morning",
+   "kind": "new_card"
+  },
+  {
+   "date": "2026-12-21",
+   "slot": "evening",
+   "kind": "ppv_teaser",
+   "ref": "Royal Rumble (1998)",
+   "status": "scheduled"
+  },
+  {
+   "date": "2026-12-22",
+   "slot": "morning",
+   "kind": "ppv_nudge",
+   "ref": "Royal Rumble (1998)"
+  },
+  {
+   "date": "2026-12-22",
+   "slot": "evening",
+   "kind": "reveal+smark",
+   "ref": "Royal Rumble (1998)",
+   "question_id": "spirit",
+   "question": "Member of the Spirit Squad",
+   "status": "scheduled"
+  },
+  {
+   "date": "2026-12-23",
+   "slot": "morning",
+   "kind": "answers",
+   "question_id": "spirit"
+  },
+  {
+   "date": "2026-12-23",
+   "slot": "evening",
+   "kind": "ppv_teaser",
+   "ref": "WrestleMania 22 (2006)",
+   "status": "scheduled"
+  },
+  {
+   "date": "2026-12-24",
+   "slot": "morning",
+   "kind": "ppv_nudge",
+   "ref": "WrestleMania 22 (2006)"
+  }
+ ]
 }
