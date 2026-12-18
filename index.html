@@ -45,6 +45,18 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(-
 .mvpt{font:400 10px 'Press Start 2P',monospace;background:var(--gold);color:#1a1300;padding:3px 5px;border-radius:3px;vertical-align:2px}.lbt tr.mvp td{color:light-dark(#7a5200,var(--gold));font-weight:700}
 .xpro{display:flex;align-items:center;gap:12px;margin-top:16px;padding:12px 14px;border:2px solid var(--line);border-radius:8px;color:var(--ink);text-decoration:none;font-weight:700;font-size:15px;line-height:1.35}.xpro:hover{border-color:var(--gold)}.xpro .ic{font-size:26px}.xpro b{color:light-dark(#a66b00,var(--gold))}.xpro .xgo{margin-left:auto;font-size:20px;opacity:.7}
 .cdn{display:inline-block;margin-top:12px;padding:8px 14px;border:2px solid var(--gold);border-radius:999px;font-weight:800;font-size:16px;color:var(--ink)}.cdn:empty{display:none}.cdn b{color:light-dark(#a66b00,var(--gold));font-variant-numeric:tabular-nums}
+.stkban{display:none;margin:0 0 14px;padding:12px 14px;border:2px solid #ff922b;border-radius:8px;background:#2a1a0a;color:#ffd8a8;font-weight:800;font-size:16px;line-height:1.35}
+.stkban.on{display:block}
+.chban{display:none;margin:0 0 14px;padding:14px;border:3px solid var(--gold);border-radius:8px;background:#1f1a05;color:#fff;text-align:center}
+.chban.on{display:block}
+.chban h3{margin:0 0 6px;font:400 13px/1.5 "Press Start 2P",monospace;color:var(--gold)}
+.chban p{margin:0 0 10px;font-weight:700;font-size:17px}
+.chban button{font:400 12px 'Press Start 2P',monospace;padding:12px 16px;border:0;border-radius:6px;background:var(--gold);color:#1a1300;cursor:pointer;min-height:44px}
+.chres{margin:12px 0 0;padding:12px;border:2px solid var(--gold);border-radius:8px;font-weight:800;font-size:16px;text-align:center}
+.chres:empty{display:none}
+.stkmsg{margin:10px 0 0;font-weight:800;font-size:15px;text-align:center;color:light-dark(#c2410c,#ffa94d)}
+.stkmsg:empty{display:none}
+.tagx{margin:10px 0 0;text-align:center;font-weight:700;font-size:15px}.tagx a{color:light-dark(#1c7ed6,#74c0fc);font-weight:800}
 </style>
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="manifest" href="/manifest.webmanifest"><meta name="apple-mobile-web-app-title" content="Ropebreak"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
 </head>
@@ -98,6 +110,8 @@ body.home .game,body.home main.play,body.home #resSec,body.home #ppvSec{display:
 </style>
 <section id="homeSec" aria-label="Choose a game">
  <div class="wrap">
+  <div class="chban" id="chBan" role="status"><h3>🥊 YOU'VE BEEN CHALLENGED</h3><p id="chTxt"></p><button type="button" id="chGo">ACCEPT THE CHALLENGE</button></div>
+  <div class="stkban" id="stkBan" role="status"></div>
   <div class="hero"><h2>PICK YOUR MATCH</h2><p>Take a break. Get between the ropes. Three free wrestling trivia games, new every night at midnight Eastern.</p></div>
   <div class="games">
    <button class="gcard" data-go="daily"><span class="tag">DAILY</span><h3>The Daily Card</h3>
@@ -257,8 +271,8 @@ body.ppvmode .game{padding-bottom:12px}
   <div class="total"><b id="pvTot">0</b><span id="pvSub">of 9 points</span></div>
   <div id="pvRows"></div>
   <div class="acts"><button class="pri" id="pvShare">Copy results</button><button id="pvPractice">Practice round</button></div>
-  <div class="msg" id="pvShareMsg"></div>
-  <div class="stats" id="pvStats"></div>
+  <div class="msg" id="pvShareMsg"></div><p class="tagx">📣 Posting on X? Tag <a href="https://x.com/RopeBreakio" target="_blank" rel="noopener">@RopeBreakio</a> and we'll share our favorite scores!</p>
+  <div class="stats" id="pvStats"></div><p class="stkmsg" id="pvStkMsg"></p><p class="chres" id="pvChRes"></p>
   <p class="cdn" id="pvNext"></p>
  </div>
 </div>
@@ -312,9 +326,9 @@ body.ppvmode .game{padding-bottom:12px}
  <div id="allAns"></div>
  <div class="post" id="postMsg"></div>
  <div class="acts"><button class="pri" id="shareImgBtn">Share my result</button><button id="shareBtn">Copy results</button><button id="ydayBtn">Yesterday's game</button><button id="practiceBtn">Practice game</button></div>
- <div class="msg" id="shareMsg"></div>
+ <div class="msg" id="shareMsg"></div><p class="tagx">📣 Posting on X? Tag <a href="https://x.com/RopeBreakio" target="_blank" rel="noopener">@RopeBreakio</a> and we'll share our favorite scores!</p>
  <a class="xpro" href="https://www.hikeline.io/?ref=ropebreak" target="_blank" rel="noopener"><span class="ic">🏈</span><span>Football fan too? Play <b>Hikeline</b>, our free daily NFL trivia game</span><span class="xgo">›</span></a>
- <div class="stats" id="stats"></div>
+ <div class="stats" id="stats"></div><p class="stkmsg" id="stkMsg"></p><p class="chres" id="chRes"></p>
  <p class="cdn" id="nextGame"></p>
 </section>
 
@@ -562,6 +576,16 @@ const etDate=()=>new Intl.DateTimeFormat('en-CA',{timeZone:TZ,year:'numeric',mon
 const etSecsLeft=()=>{const p=Object.fromEntries(new Intl.DateTimeFormat('en-US',{timeZone:TZ,hourCycle:'h23',hour:'2-digit',minute:'2-digit',second:'2-digit'}).formatToParts(new Date()).map(x=>[x.type,+x.value]));return 86400-(p.hour*3600+p.minute*60+p.second)};
 const today=etDate();
 const dayNum=Math.round((new Date(today+'T12:00')-new Date(LAUNCH+'T12:00'))/864e5)+1;
+// ===== CHALLENGES: a shared score carries ?vs=<pts>&m=<d|s|p>&g=<game #>&n=<name>; the friend who opens it
+// sees "X scored N, can you beat it?" and gets a win/lose message when they finish.
+const CH_KEY='ropebreak:challenge';
+function chLink(m,g,pts){let n='';try{n=(typeof UNAME==='string'&&UNAME&&!/^Guest/i.test(UNAME)&&UNAME!=='player')?UNAME:''}catch(e){}
+ const u=new URL('https://www.ropebreak.io/');u.searchParams.set('vs',pts);u.searchParams.set('m',m);u.searchParams.set('g',g);if(n)u.searchParams.set('n',n.slice(0,20));return u.toString()}
+function chGet(){try{return JSON.parse(localStorage.getItem(CH_KEY))}catch(e){return null}}
+function chVerdict(m,g,mine,max){const c=chGet();if(!c||c.m!==m||+c.g!==+g)return '';const who=c.n||'Your friend',esc2=x=>String(x).replace(/[&<>"]/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[ch]));
+ return mine>c.vs?`🏆 You beat ${esc2(who)}! ${mine} to ${c.vs}. Send it back and tell them.`:mine===c.vs?`🤝 Dead heat with ${esc2(who)}: ${mine} to ${c.vs}. Send a rematch!`:`😤 ${esc2(who)} wins this one, ${c.vs} to ${mine}. Come back tomorrow for revenge.`}
+function stkLine(st,today){if(!st||st.last!==today||!st.streak)return '';return st.streak>=2?`🔥 ${st.streak}-day streak! Come back tomorrow to make it ${st.streak+1}.`:'🔥 Streak started! Come back tomorrow to keep it going.'}
+Object.assign(window,{CH_KEY,chLink,chGet,chVerdict,stkLine});
 const store={get(k){try{return JSON.parse(localStorage.getItem(KEY+k))}catch(e){return null}},set(k,v){try{localStorage.setItem(KEY+k,JSON.stringify(v))}catch(e){}}};
 function shuffled(seed,list){const r=rng(seed);const a=(list||CATS).slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
 function difficulty(c){return c.d||'medium'}
@@ -785,7 +809,8 @@ function show(res,practice){
  const st=store.get(statKey());
  $('stats').innerHTML=st?[['Played',st.played],['Streak',st.streak],['Best',st.best]].map(([k,v])=>`<div><b>${v}</b><span>${k}</span></div>`).join(''):'';
  const label=`${MODE==='bk'?'SMARK':'DAILY'} ${practice==='yday'?'#'+Math.max(1,dayNum-1)+' (YESTERDAY)':practice?'PRACTICE':'#'+dayNum}`;
- const shareTxt=()=>`Ropebreak ${label.replace('DAILY','Daily')}: ${tot} pts\n${res.map(emoji).join('')}${LASTPCT&&!practice?'\n'+LASTPCT:''}\nCan you beat me? 🤼 ${location.origin+location.pathname}`;
+ const shareTxt=()=>`Ropebreak ${label.replace('DAILY','Daily')}: ${tot} pts\n${res.map(emoji).join('')}${LASTPCT&&!practice?'\n'+LASTPCT:''}\nCan you beat me? 🤼 ${practice?location.origin+location.pathname:chLink(MODE==='bk'?'s':'d',dayNum,tot)} @RopeBreakio`;
+ $('stkMsg').textContent=practice?'':stkLine(st,today);$('chRes').textContent=practice?'':chVerdict(MODE==='bk'?'s':'d',dayNum,tot);
  $('shareBtn').onclick=async()=>{
   const txt=shareTxt();
   try{await navigator.clipboard.writeText(txt);$('shareMsg').textContent='Copied. Paste it in your group chat.'}catch(e){$('shareMsg').textContent=txt}
@@ -1055,9 +1080,9 @@ function finish(already){
  $('pvHead').textContent=P.practice?'PRACTICE FINAL':tot>=8?'HALL OF FAMER':tot>=5?'MAIN EVENTER':'FINAL BELL';
  $('pvTot').textContent=tot;$('pvSub').textContent=`of ${P.res.length*3} points`;
  $('pvRows').innerHTML=P.res.map(r=>`<div class="pvrow"><span class="c">${esc(r.n)}</span><span class="y">${r.pts?'+'+r.pts:'0'}</span><span class="a">${r.pts?'Got it on match '+r.k:'Missed'}</span></div>`).join('');
- const s=st.get('stats');$('pvStats').innerHTML=s?[['Played',s.played],['Streak',s.streak],['Best',s.best]].map(([k,v])=>`<div><b>${v}</b><span>${k}</span></div>`).join(''):'';
+ const s=st.get('stats');$('pvStkMsg').textContent=P.practice?'':stkLine(s,today);$('pvChRes').textContent=P.practice?'':chVerdict('p',day+1,tot);$('pvStats').innerHTML=s?[['Played',s.played],['Streak',s.streak],['Best',s.best]].map(([k,v])=>`<div><b>${v}</b><span>${k}</span></div>`).join(''):'';
  pvCountdown();
- $('pvShare').onclick=async()=>{const t=`Ropebreak · Name that PPV ${P.practice?'(practice)':'#'+(day+1)}: ${tot}/${P.res.length*3}\n${P.res.map(EMO).join('')}\nCan you beat me? 🤼 ${location.origin+location.pathname}`;
+ $('pvShare').onclick=async()=>{const t=`Ropebreak · Name that PPV ${P.practice?'(practice)':'#'+(day+1)}: ${tot}/${P.res.length*3}\n${P.res.map(EMO).join('')}\nCan you beat me? 🤼 ${P.practice?location.origin+location.pathname:chLink('p',day+1,tot)} @RopeBreakio`;
   try{await navigator.clipboard.writeText(t);$('pvShareMsg').textContent='Copied. Paste it in your group chat.'}catch(e){$('pvShareMsg').textContent=t}};
  $('pvPractice').onclick=()=>{startPPV(true);scrollTo({top:0,behavior:'smooth'})}}
 // autocomplete
@@ -1082,12 +1107,41 @@ const $=id=>document.getElementById(id);
 const TZ='America/New_York';
 const today=new Intl.DateTimeFormat('en-CA',{timeZone:TZ,year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());
 const get=k=>{try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}};
+const _y=new Date(today+'T12:00');_y.setDate(_y.getDate()-1);
+const yday=`${_y.getFullYear()}-${String(_y.getMonth()+1).padStart(2,'0')}-${String(_y.getDate()).padStart(2,'0')}`;
+const gameNo=()=>Math.round((new Date(today+'T12:00')-new Date('2026-12-16T12:00'))/864e5)+1;
+// streak still alive = played today or yesterday
+const streak=k=>{const s=get(k);if(!s||!s.streak)return {n:0,done:false};if(s.last===today)return {n:s.streak,done:true};if(s.last===yday)return {n:s.streak,done:false};return {n:0,done:false}};
+const stk=(x)=>x.n<1?'':x.done?(x.n>=2?` · 🔥 ${x.n}-day streak`:''):` · 🔥 ${x.n}-day streak on the line!`;
 function status(){
  const pts=r=>r.reduce((a,x)=>a+(x.td?7:0)+(x.fg?3:0),0);
  const d=get('ropebreak:v1:day:daily:'+today),s=get('ropebreak:v1:day:bk:'+today),p=get('ropebreak:ppv:v1:day:'+today);
- $('hsDaily').textContent=d?`Played today: ${pts(d)} pts`:"Tonight's card is ready";
- $('hsSmark').textContent=s?`Played today: ${pts(s)} pts`:"Tonight's card is ready";
- $('hsPpv').textContent=p?`Played today: ${p.reduce((a,x)=>a+x.pts,0)}/${p.length*3}`:'3 new events are ready';
+ const sd=streak('ropebreak:v1:stats:daily'),ss=streak('ropebreak:v1:stats:bk'),sp=streak('ropebreak:ppv:v1:stats');
+ $('hsDaily').textContent=(d?`Played today: ${pts(d)} pts`:"Tonight's card is ready")+stk(sd);
+ $('hsSmark').textContent=(s?`Played today: ${pts(s)} pts`:"Tonight's card is ready")+stk(ss);
+ $('hsPpv').textContent=(p?`Played today: ${p.reduce((a,x)=>a+x.pts,0)}/${p.length*3}`:'3 new events are ready')+stk(sp);
+ // banner: the longest streak that has not been kept alive yet today
+ const risk=[['Daily',sd],['Smark',ss],['Name That PPV',sp]].filter(([,x])=>!x.done&&x.n>=2).sort((a,b)=>b[1].n-a[1].n)[0];
+ const b=$('stkBan');if(risk){b.textContent=`🔥 Your ${risk[1].n}-day ${risk[0]} streak is on the line! Play before midnight Eastern to keep it alive.`;b.classList.add('on')}else b.classList.remove('on');
+ challenge();
+}
+// incoming challenge from a shared link
+(function(){try{const q=new URLSearchParams(location.search),vs=q.get('vs'),m=q.get('m');
+ if(vs!==null&&/^\d{1,3}$/.test(vs)&&['d','s','p'].includes(m)){
+  localStorage.setItem(CH_KEY,JSON.stringify({vs:+vs,m,g:+(q.get('g')||0),n:(q.get('n')||'').replace(/[^\w .'-]/g,'').slice(0,20),at:today}));
+  history.replaceState(null,'',location.pathname+location.hash)}}catch(e){}})();
+function challenge(){
+ const c=chGet(),ban=$('chBan');if(!c||c.at<yday){ban.classList.remove('on');return}
+ const MN={d:'Daily',s:'Smark',p:'Name That PPV'},go2={d:'daily',s:'bk',p:'ppv'}[c.m],who=c.n||'A friend',g=gameNo();
+ const pts=r=>r.reduce((a,x)=>a+(x.td?7:0)+(x.fg?3:0),0);
+ const mine=c.m==='p'?(get('ropebreak:ppv:v1:day:'+today)||null):get('ropebreak:v1:day:'+(c.m==='s'?'bk':'daily')+':'+today);
+ const myPts=mine?(c.m==='p'?mine.reduce((a,x)=>a+x.pts,0):pts(mine)):null;
+ const same=+c.g===g;
+ let t=`${who} scored ${c.vs} on ${MN[c.m]} #${c.g||g}. Can you beat it?`;
+ if(!same)t=`${who} scored ${c.vs} on ${MN[c.m]} #${c.g}. That card is gone, but today's is live. Can you top ${c.vs}?`;
+ if(myPts!==null&&same){t=myPts>c.vs?`🏆 You beat ${who}: ${myPts} to ${c.vs}!`:myPts===c.vs?`🤝 Tied with ${who} at ${c.vs}.`:`😤 ${who} wins this one, ${c.vs} to ${myPts}.`;$('chGo').textContent='PLAY ANOTHER GAME';$('chGo').onclick=()=>{ban.classList.remove('on');localStorage.removeItem(CH_KEY)}}
+ else{$('chGo').textContent='ACCEPT THE CHALLENGE';$('chGo').onclick=()=>{if(!same){c.g=g;try{localStorage.setItem(CH_KEY,JSON.stringify(c))}catch(e){}}go(go2)}}
+ $('chTxt').textContent=t;ban.classList.add('on');
 }
 function home(){status();document.body.classList.add('home');document.body.classList.remove('ppvmode');$('pnum').textContent='Daily wrestling trivia';scrollTo({top:0})}
 function go(m){document.body.classList.remove('home');$(m==='ppv'?'mPpv':m==='bk'?'mBk':'mDaily').click();scrollTo({top:0})}
