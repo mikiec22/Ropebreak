@@ -10,6 +10,23 @@ RES = json.load(open('raw/resolved.json'))
 COL = json.load(open('raw/collected.json'))
 AL = json.load(open('raw/aliases.json'))
 TIER = {t[0]: t[3] for t in TITLES}
+
+# ---------- lineage fix: the original Cruiserweight title (1991-2007) began as WCW's and became WWE's after
+# the WWF bought WCW in 2001. Wikipedia lists it all on the "WCW" list, so split it at the ownership change:
+# reigns before WWF's SmackDown branding stay WCW; reigns from the WWF takeover on also count as WWE Cruiserweight
+# (alongside the 2016-2022 title). Reigns in the 2001 overlap count for both.
+def split_cruiserweight():
+    t = COL['titles']
+    if 'wcwcw' not in t or 'cw' not in t: return
+    R = t['wcwcw']['r']
+    sep = [i for i, r in enumerate(R) if r.get('y') is None and any(p[0] == 'WWE' for p in r['p'])]
+    if not sep: return
+    takeover = sep[0]
+    rebrand = next((i for i in sep if any('SmackDown' in p[0] for p in R[i]['p'])), takeover)
+    t['wcwcw']['r'] = R[:rebrand]
+    last = max(i for i, r in enumerate(R) if r.get('y'))   # rows after this are the page's combined-reigns table
+    t['cw']['r'] = R[takeover + 1:last + 1] + t['cw']['r']
+split_cruiserweight()
 THIS_YEAR = 2026
 
 # ---------- people ----------
@@ -157,7 +174,10 @@ def gtier(p):
     return 1 if r < 50 else 2 if r < 150 else 3 if r < 350 else 4 if r < 700 else 5
 
 def strip_dab(t): return re.sub(r'\s*\([^)]*\)$', '', t).strip()
+# names where the most-used link text is an old gimmick name rather than the name fans know
+DISPLAY_FIX = {'Chris Candido': 'Chris Candido'}
 def display(p):
+    if p in DISPLAY_FIX: return DISPLAY_FIX[p]
     c = texts.get(p)
     if c:
         best = c.most_common(1)[0][0]
