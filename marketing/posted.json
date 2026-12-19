@@ -79,6 +79,14 @@
    "status": "scheduled"
   },
   {
+   "date": "2026-12-19",
+   "slot": "live",
+   "kind": "ppv_teaser_repeat",
+   "ref": "Survivor Series (1998)",
+   "note": "8:45 pm #AEWWorldsEnd post repeating tonight's PPV teaser (vacant title tie-in), no reveal; tomorrow morning stays a ppv_nudge, tomorrow evening reveals",
+   "status": "scheduled"
+  },
+  {
    "date": "2026-12-20",
    "slot": "morning",
    "kind": "ppv_nudge",
