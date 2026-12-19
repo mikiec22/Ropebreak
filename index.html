@@ -68,6 +68,8 @@ header .wrap{display:flex;align-items:center;justify-content:space-between;gap:1
 .logo{display:flex;align-items:center;gap:12px}
 .logo h1{margin:0;font-size:20px;color:var(--gold);text-shadow:3px 3px 0 #a61e1e}
 .logo small{display:block;font:600 13px Barlow;color:#9fb3c8;margin-top:4px}
+.hbtns{display:flex;gap:8px;align-items:center}.hbtn.snd{min-width:44px;padding:8px;font-size:18px;line-height:1}
+.crowd{margin:8px 0 0;font-weight:700;font-size:15px;color:light-dark(#1c7ed6,#74c0fc)}.crowd:empty{display:none}
 .hbtn{background:transparent;color:#fff;border:2px solid #2c4a68;border-radius:6px;padding:8px 12px;min-height:44px;font-weight:600}
 </style>
 <header>
@@ -76,7 +78,7 @@ header .wrap{display:flex;align-items:center;justify-content:space-between;gap:1
    <svg width="32" height="32" viewBox="0 0 8 8" shape-rendering="crispEdges" aria-hidden="true"><path d="M0 3h8v2h-8z" fill="#212529"/><path d="M2 2h4v4h-4z" fill="#ffd43b"/><path d="M3 3h2v2h-2z" fill="#e03131"/><path d="M1 3h1v2h-1zM6 3h1v2h-1z" fill="#c99700"/></svg>
    <div><h1 class="px">ROPEBREAK</h1><small id="pnum">Daily wrestling trivia</small></div>
   </div>
-  <button class="hbtn" id="howBtn">How to play</button>
+  <div class="hbtns"><button class="hbtn snd" id="sndBtn" type="button" aria-pressed="false" aria-label="Sound effects off" title="Sound effects">🔇</button><button class="hbtn" id="howBtn">How to play</button></div>
  </div>
 </header>
 <style>
@@ -376,6 +378,33 @@ dialog ol{padding-left:20px}dialog li{margin:6px 0}
 </dialog>
 
 <script>
+// ===== SOUND: tiny 8-bit sound effects made with Web Audio (no files). Off by default; the 🔇/🔊 button toggles it.
+window.SFX=(()=>{
+ let on=false,ctx=null;try{on=localStorage.getItem('ropebreak:sound')==='on'}catch(e){}
+ const ac=()=>{if(!ctx){const A=window.AudioContext||window.webkitAudioContext;if(!A)return null;ctx=new A()}if(ctx.state==='suspended')ctx.resume();return ctx};
+ const env=(g,t,a,peak,d)=>{g.gain.setValueAtTime(0.0001,t);g.gain.exponentialRampToValueAtTime(peak,t+a);g.gain.exponentialRampToValueAtTime(0.0001,t+a+d)};
+ const tone=(f,t,d,type='sine',peak=.2,f2)=>{const c=ac();if(!c)return;const o=c.createOscillator(),g=c.createGain();o.type=type;o.frequency.setValueAtTime(f,t);if(f2)o.frequency.exponentialRampToValueAtTime(f2,t+d);env(g,t,.005,peak,d);o.connect(g).connect(c.destination);o.start(t);o.stop(t+d+.05)};
+ const noise=(t,d,freq,q,peak,attack=.01)=>{const c=ac();if(!c)return;const len=Math.ceil(c.sampleRate*(d+attack+.05)),buf=c.createBuffer(1,len,c.sampleRate),x=buf.getChannelData(0);for(let i=0;i<len;i++)x[i]=Math.random()*2-1;
+  const src=c.createBufferSource(),bp=c.createBiquadFilter(),g=c.createGain();src.buffer=buf;bp.type='bandpass';bp.frequency.value=freq;bp.Q.value=q;env(g,t,attack,peak,d);src.connect(bp).connect(g).connect(c.destination);src.start(t);src.stop(t+d+attack+.05)};
+ const now=()=>{const c=ac();return c?c.currentTime+.02:0};
+ const bell=(t)=>{[[1046,.22],[2093,.09],[2793,.06],[3520,.04]].forEach(([f,p])=>tone(f,t,1.4,'sine',p))};
+ const S={
+  get on(){return on},
+  set(v){on=!!v;try{localStorage.setItem('ropebreak:sound',on?'on':'off')}catch(e){}if(on){ac();S.bell()}},
+  bell(){if(!on)return;bell(now())},
+  closing(){if(!on)return;const t=now();[0,.32,.64].forEach(d=>bell(t+d))},
+  pop(r=1){if(!on)return;const t=now();noise(t,.35+.12*r,900+r*120,.7,.05+.035*r,.06)},
+  thud(){if(!on)return;tone(110,now(),.18,'sine',.3,55)},
+  buzz(){if(!on)return;const t=now();tone(140,t,.38,'sawtooth',.07,90);noise(t,.3,500,1,.04)},
+  count(){if(!on)return;const t=now();[0,.42,.84].forEach(d=>{noise(t+d,.07,1400,1.2,.35);tone(95,t+d,.12,'sine',.35,60)});bell(t+1.25);noise(t+1.25,1.1,1000,.6,.16,.08)}
+ };
+ return S;
+})();
+document.addEventListener('DOMContentLoaded',()=>{const b=document.getElementById('sndBtn');if(!b)return;
+ const paint=()=>{b.textContent=SFX.on?'🔊':'🔇';b.setAttribute('aria-pressed',SFX.on?'true':'false');b.setAttribute('aria-label',SFX.on?'Sound effects on':'Sound effects off')};
+ paint();b.addEventListener('click',()=>{SFX.set(!SFX.on);paint()})});
+</script>
+<script>
 {
 // ===== CATEGORIES: edit or add freely.
 // Format of each answer: "Full Name|rarity(1-5)|alias,alias"   (1 = everyone says it, 5 = almost nobody does)
@@ -670,7 +699,7 @@ function start(practice){
  $('qLbl').textContent="TONIGHT'S CARD";$('qTxt').textContent=`${G.cats.length} rounds. One question each.`;
  if(yd)info(`<div class="kick">YESTERDAY'S ${MNAME(MODE).toUpperCase()} · OPENING BELL</div><p>Missed yesterday? Here are the same 7 rounds everyone got. Just for fun: it doesn't count toward the leaderboard or your streak.</p><button class="go" id="goBtn">RING THE BELL</button>`);else info(MODE==='bk'?`<div class="kick">SMARK · OPENING BELL</div><p>7 harder questions for real smarks: deep-cut factions, old champions and forgotten winners. Same ring, same clock.</p><p class="stb" id="stb"></p><button class="go" id="goBtn">RING THE BELL</button>`:`<div class="kick">DAILY · OPENING BELL</div><p>You start with 25% momentum. The first 6 rounds are broad questions; the last one is a tougher smark round. The rarer the name, the bigger the move.</p><p class="stb" id="stb"></p><button class="go" id="goBtn">RING THE BELL</button>`);
  if(!practice)scoreToBeat();
- $('goBtn').onclick=()=>{if(!G.practice)track('start',G.mode);snap()};
+ $('goBtn').onclick=()=>{if(!G.practice)track('start',G.mode);SFX.bell();snap()};
 }
 function snap(){
  const c=G.cats[G.i];
@@ -700,7 +729,7 @@ function submit(e){
  if(m==='ambig'){miss('More than one fits that name. Add a first name.');return}
  p.tried.add(g);$('guess').value='';$('sug').innerHTML='';
  if(m)return resolve(m);
- p.misses++;hud();flag();banner('COUNTERED!','bad');
+ p.misses++;hud();flag();banner('COUNTERED!','bad');SFX.thud();
  if(p.misses>=MAXMISS)resolve(null,'downs');
  else miss(`Wrong. ${MAXMISS-p.misses} ${MAXMISS-p.misses===1?'miss':'misses'} left.`);
 }
@@ -713,9 +742,9 @@ function resolve(m,why){
  const rec={id:p.cat.id,cat:p.cat.t,ans:m?m.n:null,r:m?m.r:0,y:gain,td,fg:false};
  const after=()=>{
   let fg=false;
-  if(td){G.pts+=7;celebrate=1400;confetti();banner('PINFALL!','td')}
-  else if(m){dust(RB.x,RB.y);banner(`${LABEL[m.r-1].toUpperCase()} · +${gain}`,'t'+m.r)}
-  else banner(why==='time'?'COUNTED OUT':'REVERSED','bad');
+  if(td){G.pts+=7;celebrate=1400;confetti();banner('PINFALL!','td');SFX.count()}
+  else if(m){dust(RB.x,RB.y);banner(`${LABEL[m.r-1].toUpperCase()} · +${gain}`,'t'+m.r);SFX.pop(m.r)}
+  else{banner(why==='time'?'COUNTED OUT':'REVERSED','bad');SFX.buzz()}
   if(lastPlay&&!td&&G.yd>=FG_LINE){fg=true;rec.fg=true;G.pts+=3;setTimeout(()=>banner('NEAR FALL!','td'),1900)}
   hud();
   setTimeout(()=>{
@@ -724,13 +753,13 @@ function resolve(m,why){
    const head=td?'1-2-3!':m?`+${gain}%`:'REVERSED';
    info(`<div class="kick">PLAY ${G.i+1} RESULT</div><div class="big ${td?'y':m?'g':'r'}">${head}</div>
     <p>${m?`${tierTag(m.r)} <b>${esc(m.n)}</b>${td?' · Pinfall, +7.':''}`:why==='time'?'The clock hit zero and the ref counted you out.':'Three misses. Your opponent reversed it.'}${fg?' · Near fall, +3.':''}</p>
-    <p class="alt">Deep cuts: ${deep.map(esc).join(', ')}</p>
+    <p class="alt">Deep cuts: ${deep.map(esc).join(', ')}</p><p class="crowd" id="crowdP"></p>
     <button class="go" id="nextBtn">${lastPlay?'FINAL BELL':td?'NEW FALL · ROUND '+(G.i+2):'NEXT ROUND'}</button>`);
    $('nextBtn').onclick=()=>{G.i++;if(G.i<G.cats.length)snap();else finish()};
-   $('nextBtn').focus();
+   $('nextBtn').focus();crowdStats(rec,!G.practice);
   },td||fg?1700:900);
  };
- G.res.push(rec);
+ G.res.push(rec);if(!G.practice)logAnswer(rec);
  if(m){
   const weave=(hash(m.n)%2?1:-1)*(3+m.r*2);
   playRun(from,G.yd,td,weave,after);
@@ -748,7 +777,7 @@ function finish(){
    st.streak=st.last===yk?st.streak+1:1;st.played++;st.last=today;st.best=Math.max(st.best||0,G.pts);store.set(statKey(),st);
   }
  }
- lockModes(false);
+ lockModes(false);SFX.closing();
  show(G.res,G.practice);
  if(!G.practice)postPending().then(renderPost);
 }
@@ -850,6 +879,20 @@ const GA_ID='';
 if(GA_ID){const s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id='+GA_ID;document.head.appendChild(s);
  window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments)};gtag('js',new Date());gtag('config',GA_ID)}
 const PLAY_Q=[];
+// ===== HOW EVERYONE ELSE DID: each real (non-practice) answer is logged once per player; after each round
+// the totals for that question are shown. Needs supabase_answers.sql; without it this quietly does nothing.
+const ANS_P={};
+function logAnswer(rec){try{if(!sb||!USER)return;ANS_P[rec.id]=sb.from('answers').insert({game_day:today,mode:G.mode,qid:rec.id,answer:rec.ans}).then(()=>{},()=>{})}catch(e){}}
+async function crowdStats(rec,real){
+ const el=$('crowdP');if(!el||!real||!sb)return;
+ try{await ANS_P[rec.id];const {data,error}=await sb.rpc('answer_stats',{d:today,m:G.mode,q:rec.id});if(error||!data||$('crowdP')!==el)return;
+  const tot=data.reduce((a,r)=>a+Number(r.n),0);if(tot<5){el.textContent='📊 You\'re one of the first players on this round today.';return}
+  const pc=n=>Math.max(1,Math.round(100*n/tot)),named=data.filter(r=>r.answer).sort((a,b)=>b.n-a.n),top=named[0];
+  const mine=rec.ans&&data.find(r=>r.answer===rec.ans);let t='';
+  if(rec.ans&&mine){const p=pc(mine.n);t=p<=5?`🔥 Only ${p}% of players said ${rec.ans}!`:`📊 ${p}% of players also said ${rec.ans}.`;if(top&&top.answer!==rec.ans)t+=` Most popular: ${top.answer} (${pc(top.n)}%).`}
+  else if(top){const got=named.reduce((a,r)=>a+Number(r.n),0);t=`📊 ${pc(got)}% of players got one. Most popular: ${top.answer} (${pc(top.n)}%).`}
+  el.textContent=t}catch(e){}
+}
 function track(ev,mode,points){
  try{if(window.gtag&&ev!=='visit')gtag('event','game_'+ev,{mode,points})}catch(e){}
  const row={game_day:today,mode:mode||MODE,event:ev,points:points==null?null:points,device:innerWidth<700?'phone':'desktop'};
@@ -1060,12 +1103,12 @@ function guess(ev){
  const okN=nameOk(e,nm),okY=yr===e[4];$('pvSug').innerHTML='';
  if(okN&&okY)return reveal(3-P.clue);
  const msg=okN?`Right event, wrong year${Math.abs(yr-e[4])<=2?' (close!)':''}.`:okY?'Right year, wrong event.':`Not it${Math.abs(yr-e[4])<=2?' (but the year is close)':''}.`;
- P.clue++;
+ P.clue++;SFX.thud();
  if(P.clue>=3)return reveal(0,msg);
  $('pvClues').innerHTML=clues(e,P.clue+1,false);hud();
  $('pvMsg').textContent=msg+' Another match unlocked.';$('pvMsg').className='msg bad';$('pvName').select()}
 function reveal(pts,why){
- const e=P.evs[P.i];P.res.push({n:e[1],pts,k:pts?4-pts:0});hud();
+ const e=P.evs[P.i];P.res.push({n:e[1],pts,k:pts?4-pts:0});hud();if(pts===3)SFX.count();else if(pts)SFX.pop(pts+1);else SFX.buzz();
  $('pvPlay').classList.add('hidden');const b=$('pvInfo');b.classList.remove('hidden');
  b.innerHTML=`<div class="kick">EVENT ${P.i+1} RESULT</div><div class="big ${pts?'g':'r'}">${pts?'+'+pts+(pts===1?' POINT':' POINTS'):'MISSED'}</div>
   <p>${pts?'':esc(why||'')+' '}It was <b>${esc(e[1])}</b>.</p><ol class="clues">${clues(e,3,true)}</ol>
@@ -1073,7 +1116,7 @@ function reveal(pts,why){
  $('pvNextBtn').onclick=()=>{P.i++;P.clue=0;if(P.i<PER)show();else finish(false)};$('pvNextBtn').focus({preventScroll:true})}
 const EMO=r=>r.pts===3?'🟩':r.pts===2?'🟨':r.pts===1?'🟧':'🟥';
 function finish(already){
- const tot=score();
+ const tot=score();if(!already)SFX.closing();
  if(!P.practice&&!already){st.set('day:'+today,P.res);const s=st.get('stats')||{played:0,streak:0,best:0,last:null};
   if(s.last!==today){const y=new Date(today+'T12:00');y.setDate(y.getDate()-1);const yk=new Intl.DateTimeFormat('en-CA').format(y);s.streak=s.last===yk?s.streak+1:1;s.played++;s.last=today;s.best=Math.max(s.best,tot);st.set('stats',s)}}
  $('pvPlay').classList.add('hidden');$('pvInfo').classList.add('hidden');$('pvEnd').classList.remove('hidden');
