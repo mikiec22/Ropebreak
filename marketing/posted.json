@@ -2,20 +2,17 @@
  "ppv_posted": [
   "No Way Out (2000)",
   "Survivor Series (1998)",
-  "Royal Rumble (1998)",
-  "WrestleMania 22 (2006)"
+  "Royal Rumble (1998)"
  ],
  "questions_posted": [
   "Held both the WWE Championship and the Intercontinental title",
   "Member of the Spirit Squad",
   "Held the NXT Championship",
   "Wrestled The Rock at WrestleMania",
-  "Entered the 2001 men's Royal Rumble match"
+  "Entered the 2001 men's Royal Rumble match",
+  "Held the European Championship"
  ],
- "pending_reveal": {
-  "event": "WrestleMania 22 (2006)",
-  "posted_on": "2026-12-23"
- },
+ "pending_reveal": null,
  "chain": [
   {
    "date": "2026-12-16",
@@ -135,15 +132,17 @@
   {
    "date": "2026-12-23",
    "slot": "evening",
-   "kind": "ppv_teaser",
-   "ref": "WrestleMania 22 (2006)",
-   "status": "scheduled"
+   "kind": "question",
+   "question_id": "t_euro",
+   "question": "Held the European Championship",
+   "status": "scheduled",
+   "note": "27 answers; hook: one of them is a McMahon (Shane McMahon)"
   },
   {
    "date": "2026-12-24",
    "slot": "morning",
-   "kind": "ppv_nudge",
-   "ref": "WrestleMania 22 (2006)"
+   "kind": "answers",
+   "question_id": "t_euro"
   }
  ]
 }
