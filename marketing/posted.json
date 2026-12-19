@@ -54,7 +54,15 @@
    "kind": "trivia",
    "question_id": "e_rr2001m",
    "question": "Entered the 2001 men's Royal Rumble match",
-   "status": "scheduled"
+   "status": "sent"
+  },
+  {
+   "date": "2026-12-18",
+   "slot": "live",
+   "kind": "trivia_repeat",
+   "question_id": "e_rr2001m",
+   "note": "8:21 pm live SmackDown post repeating tonight's 2001 Rumble question with #SmackDown #WWE; tomorrow morning still answers e_rr2001m",
+   "status": "sent"
   },
   {
    "date": "2026-12-19",
