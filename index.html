@@ -57,6 +57,7 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(-
 .stkmsg{margin:10px 0 0;font-weight:800;font-size:15px;text-align:center;color:light-dark(#c2410c,#ffa94d)}
 .stkmsg:empty{display:none}
 .tagx{margin:10px 0 0;text-align:center;font-weight:700;font-size:15px}.tagx a{color:light-dark(#1c7ed6,#74c0fc);font-weight:800}
+#acctDlg .anote{font-size:14px;line-height:1.4;opacity:.85;margin:0 0 12px}
 </style>
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="manifest" href="/manifest.webmanifest"><meta name="apple-mobile-web-app-title" content="Ropebreak"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
 </head>
@@ -976,7 +977,7 @@ function openAcct(view){
  const d=$('acctDlg');acctMsg('');
  if(!LIVE()){$('acctTitle').textContent='ACCOUNTS';$('acctBody').innerHTML='<p>Accounts and the leaderboard are coming soon. Your streak and stats are saved on this device in the meantime.</p>';}
  else if(GUEST&&(view==='name'||!view)){$('acctTitle').textContent='GUEST PLAYER';
-  $('acctBody').innerHTML=`<p>You're on the leaderboard as <b>${esc(UNAME)}</b>. Pick your own name, or create an account to play on other devices.</p>`+field('aUser','Leaderboard name (3–20 letters, numbers or _)','text','maxlength="20"')+'<button class="go" id="aGo">SAVE NAME</button><br><button class="lnk" id="aSwap">Create an account</button><br><button class="lnk" id="aIn">Sign in to an account</button>';
+  $('acctBody').innerHTML=`<p>You're on the leaderboard as <b>${esc(UNAME)}</b>. <b>No email needed</b> to play or to pick your own leaderboard name below.</p><p class="anote">An account is optional. It's the only part that needs an email, and it lets you keep your scores and streak on other devices.</p>`+field('aUser','Leaderboard name (3–20 letters, numbers or _)','text','maxlength="20"')+'<button class="go" id="aGo">SAVE NAME</button><br><button class="lnk" id="aSwap">Create an account (optional, uses email)</button><br><button class="lnk" id="aIn">Already have an account? Sign in</button>';
   $('aSwap').onclick=()=>openAcct('up');$('aIn').onclick=()=>openAcct('in');
   $('aGo').onclick=async()=>{const u=$('aUser').value.trim();
    if(!/^[A-Za-z0-9_]{3,20}$/.test(u))return acctMsg('Name must be 3–20 letters, numbers or underscores.',1);
@@ -986,7 +987,7 @@ function openAcct(view){
    UNAME=u;acctMsg('Saved. Your scores now show as '+u+'.');renderPost()}}
  else if(USER&&!GUEST&&view!=='reset'){$('acctTitle').textContent='YOUR ACCOUNT';$('acctBody').innerHTML=`<p>Signed in as <b>${esc(UNAME)}</b> (${esc(USER.email||'')}).</p><button class="go" id="aOut">SIGN OUT</button>`;$('aOut').onclick=async()=>{await sb.auth.signOut();d.close()}}
  else if(view==='up'){$('acctTitle').textContent='CREATE ACCOUNT';
-  $('acctBody').innerHTML=field('aUser','Username (3–20 letters, numbers or _)','text','autocomplete="username" maxlength="20"')+field('aMail','Email','email','autocomplete="email"')+field('aPass','Password (8+ characters)','password','autocomplete="new-password" minlength="8"')+'<button class="go" id="aGo">CREATE ACCOUNT</button><br><button class="lnk" id="aSwap">Already have an account? Sign in</button>';
+  $('acctBody').innerHTML='<p class="anote">Optional: you can play without an account. An account saves your scores and streak on every device. Your email is only used to sign in and reset your password.</p>'+field('aUser','Username (3–20 letters, numbers or _)','text','autocomplete="username" maxlength="20"')+field('aMail','Email','email','autocomplete="email"')+field('aPass','Password (8+ characters)','password','autocomplete="new-password" minlength="8"')+'<button class="go" id="aGo">CREATE ACCOUNT</button><br><button class="lnk" id="aSwap">Already have an account? Sign in</button>';
   $('aSwap').onclick=()=>openAcct('in');
   $('aGo').onclick=async()=>{const u=$('aUser').value.trim(),e=$('aMail').value.trim(),p=$('aPass').value;
    if(!/^[A-Za-z0-9_]{3,20}$/.test(u))return acctMsg('Username must be 3–20 letters, numbers or underscores.',1);
@@ -1003,7 +1004,7 @@ function openAcct(view){
   $('acctBody').innerHTML=field('aPass','New password (8+ characters)','password','autocomplete="new-password" minlength="8"')+'<button class="go" id="aGo">SAVE PASSWORD</button>';
   $('aGo').onclick=async()=>{const p=$('aPass').value;if(p.length<8)return acctMsg('Password needs at least 8 characters.',1);const {error}=await sb.auth.updateUser({password:p});acctMsg(error?error.message:'Password updated.',!!error)}}
  else{$('acctTitle').textContent='SIGN IN';
-  $('acctBody').innerHTML=field('aMail','Email','email','autocomplete="email"')+field('aPass','Password','password','autocomplete="current-password"')+'<button class="go" id="aGo">SIGN IN</button><br><button class="lnk" id="aSwap">New here? Create a free account</button><br><button class="lnk" id="aForgot">Forgot password?</button>';
+  $('acctBody').innerHTML='<p class="anote">Sign in with the email you used to create your account. <b>No account? No problem:</b> just play. You go on the leaderboard as a guest and can pick a name, no email needed.</p>'+field('aMail','Email','email','autocomplete="email"')+field('aPass','Password','password','autocomplete="current-password"')+'<button class="go" id="aGo">SIGN IN</button><br><button class="lnk" id="aSwap">New here? Create a free account</button><br><button class="lnk" id="aForgot">Forgot password?</button>';
   $('aSwap').onclick=()=>openAcct('up');$('aForgot').onclick=()=>openAcct('forgot');
   $('aGo').onclick=async()=>{const {error}=await sb.auth.signInWithPassword({email:$('aMail').value.trim(),password:$('aPass').value});if(error)acctMsg('Wrong email or password.',1);else d.close()}}
  if(!d.open)try{d.showModal()}catch(e){}
