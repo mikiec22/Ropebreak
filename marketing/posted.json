@@ -2,7 +2,10 @@
  "ppv_posted": [
   "No Way Out (2000)",
   "Survivor Series (1998)",
-  "Royal Rumble (1998)"
+  "Royal Rumble (1998)",
+  "December to Dismember (2006)",
+  "Roadblock: End of the Line (2016)",
+  "Day 1 (2022)"
  ],
  "questions_posted": [
   "Held both the WWE Championship and the Intercontinental title",
@@ -10,9 +13,10 @@
   "Held the NXT Championship",
   "Wrestled The Rock at WrestleMania",
   "Entered the 2001 men's Royal Rumble match",
-  "Held the European Championship"
+  "Held the European Championship",
+  "Held the WCW World Heavyweight Championship"
  ],
- "pending_reveal": null,
+ "pending_reveal": "Day 1 (2022)",
  "chain": [
   {
    "date": "2026-12-16",
@@ -144,6 +148,73 @@
    "slot": "morning",
    "kind": "answers",
    "question_id": "t_euro"
+  },
+  {
+   "slot": "evening",
+   "status": "scheduled",
+   "date": "2026-12-24",
+   "kind": "ppv_teaser",
+   "ref": "December to Dismember (2006)"
+  },
+  {
+   "date": "2026-12-25",
+   "slot": "morning",
+   "kind": "ppv_nudge",
+   "ref": "December to Dismember (2006)"
+  },
+  {
+   "slot": "evening",
+   "status": "scheduled",
+   "date": "2026-12-25",
+   "kind": "reveal+trivia",
+   "ref": "December to Dismember (2006)",
+   "question_id": "t_wcw",
+   "question": "Held the WCW World Heavyweight Championship",
+   "note": "22 answers; hook: one of them is a Hollywood actor (David Arquette)"
+  },
+  {
+   "date": "2026-12-26",
+   "slot": "morning",
+   "kind": "answers",
+   "question_id": "t_wcw"
+  },
+  {
+   "slot": "evening",
+   "status": "scheduled",
+   "date": "2026-12-26",
+   "kind": "ppv_teaser",
+   "ref": "Roadblock: End of the Line (2016)"
+  },
+  {
+   "date": "2026-12-27",
+   "slot": "morning",
+   "kind": "ppv_nudge",
+   "ref": "Roadblock: End of the Line (2016)"
+  },
+  {
+   "slot": "evening",
+   "status": "scheduled",
+   "date": "2026-12-27",
+   "kind": "reveal+daily_promo",
+   "ref": "Roadblock: End of the Line (2016)"
+  },
+  {
+   "date": "2026-12-28",
+   "slot": "morning",
+   "kind": "new_card"
+  },
+  {
+   "slot": "evening",
+   "status": "scheduled",
+   "date": "2026-12-28",
+   "kind": "ppv_teaser",
+   "ref": "Day 1 (2022)"
+  },
+  {
+   "date": "2026-12-29",
+   "slot": "morning",
+   "kind": "ppv_nudge",
+   "ref": "Day 1 (2022)"
   }
  ]
 }
