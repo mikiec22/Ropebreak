@@ -1,220 +1,221 @@
 {
- "ppv_posted": [
-  "No Way Out (2000)",
-  "Survivor Series (1998)",
-  "Royal Rumble (1998)",
-  "December to Dismember (2006)",
-  "Roadblock: End of the Line (2016)",
-  "Day 1 (2022)"
- ],
- "questions_posted": [
-  "Held both the WWE Championship and the Intercontinental title",
-  "Member of the Spirit Squad",
-  "Held the NXT Championship",
-  "Wrestled The Rock at WrestleMania",
-  "Entered the 2001 men's Royal Rumble match",
-  "Held the European Championship",
-  "Held the WCW World Heavyweight Championship"
- ],
- "pending_reveal": "Day 1 (2022)",
- "chain": [
-  {
-   "date": "2026-12-16",
-   "slot": "evening",
-   "kind": "ppv_teaser",
-   "ref": "No Way Out (2000)",
-   "status": "sent"
-  },
-  {
-   "date": "2026-12-17",
-   "slot": "morning",
-   "kind": "recap",
-   "ref": "Wrestled The Rock at WrestleMania",
-   "status": "sent"
-  },
-  {
-   "date": "2026-12-17",
-   "slot": "evening",
-   "kind": "reveal+trivia",
-   "ref": "No Way Out (2000)",
-   "question_id": "tp_wwe_ic",
-   "question": "Held both the WWE Championship and the Intercontinental title",
-   "status": "sent"
-  },
-  {
-   "date": "2026-12-18",
-   "slot": "morning",
-   "kind": "answers",
-   "question_id": "tp_wwe_ic",
-   "note": "the 7:17 am post was off-topic and deleted by the owner; replaced with the answers post",
-   "status": "sent"
-  },
-  {
-   "date": "2026-12-18",
-   "slot": "evening",
-   "kind": "trivia",
-   "question_id": "e_rr2001m",
-   "question": "Entered the 2001 men's Royal Rumble match",
-   "status": "sent"
-  },
-  {
-   "date": "2026-12-18",
-   "slot": "live",
-   "kind": "trivia_repeat",
-   "question_id": "e_rr2001m",
-   "note": "8:21 pm live SmackDown post repeating tonight's 2001 Rumble question with #SmackDown #WWE; tomorrow morning still answers e_rr2001m",
-   "status": "sent"
-  },
-  {
-   "date": "2026-12-19",
-   "slot": "morning",
-   "kind": "answers",
-   "question_id": "e_rr2001m",
-   "status": "sent"
-  },
-  {
-   "date": "2026-12-19",
-   "slot": "evening",
-   "kind": "ppv_teaser",
-   "ref": "Survivor Series (1998)",
-   "status": "scheduled"
-  },
-  {
-   "date": "2026-12-19",
-   "slot": "live",
-   "kind": "ppv_teaser_repeat",
-   "ref": "Survivor Series (1998)",
-   "note": "8:45 pm #AEWWorldsEnd post repeating tonight's PPV teaser (vacant title tie-in), no reveal; tomorrow morning stays a ppv_nudge, tomorrow evening reveals",
-   "status": "scheduled"
-  },
-  {
-   "date": "2026-12-20",
-   "slot": "morning",
-   "kind": "ppv_nudge",
-   "ref": "Survivor Series (1998)",
-   "status": "sent"
-  },
-  {
-   "date": "2026-12-20",
-   "slot": "evening",
-   "kind": "reveal+daily_promo",
-   "ref": "Survivor Series (1998)",
-   "status": "scheduled"
-  },
-  {
-   "date": "2026-12-21",
-   "slot": "morning",
-   "kind": "new_card"
-  },
-  {
-   "date": "2026-12-21",
-   "slot": "evening",
-   "kind": "ppv_teaser",
-   "ref": "Royal Rumble (1998)",
-   "status": "scheduled"
-  },
-  {
-   "date": "2026-12-22",
-   "slot": "morning",
-   "kind": "ppv_nudge",
-   "ref": "Royal Rumble (1998)"
-  },
-  {
-   "date": "2026-12-22",
-   "slot": "evening",
-   "kind": "reveal+smark",
-   "ref": "Royal Rumble (1998)",
-   "question_id": "spirit",
-   "question": "Member of the Spirit Squad",
-   "status": "scheduled"
-  },
-  {
-   "date": "2026-12-23",
-   "slot": "morning",
-   "kind": "answers",
-   "question_id": "spirit"
-  },
-  {
-   "date": "2026-12-23",
-   "slot": "evening",
-   "kind": "question",
-   "question_id": "t_euro",
-   "question": "Held the European Championship",
-   "status": "scheduled",
-   "note": "27 answers; hook: one of them is a McMahon (Shane McMahon)"
-  },
-  {
-   "date": "2026-12-24",
-   "slot": "morning",
-   "kind": "answers",
-   "question_id": "t_euro"
-  },
-  {
-   "slot": "evening",
-   "status": "scheduled",
-   "date": "2026-12-24",
-   "kind": "ppv_teaser",
-   "ref": "December to Dismember (2006)"
-  },
-  {
-   "date": "2026-12-25",
-   "slot": "morning",
-   "kind": "ppv_nudge",
-   "ref": "December to Dismember (2006)"
-  },
-  {
-   "slot": "evening",
-   "status": "scheduled",
-   "date": "2026-12-25",
-   "kind": "reveal+trivia",
-   "ref": "December to Dismember (2006)",
-   "question_id": "t_wcw",
-   "question": "Held the WCW World Heavyweight Championship",
-   "note": "22 answers; hook: one of them is a Hollywood actor (David Arquette)"
-  },
-  {
-   "date": "2026-12-26",
-   "slot": "morning",
-   "kind": "answers",
-   "question_id": "t_wcw"
-  },
-  {
-   "slot": "evening",
-   "status": "scheduled",
-   "date": "2026-12-26",
-   "kind": "ppv_teaser",
-   "ref": "Roadblock: End of the Line (2016)"
-  },
-  {
-   "date": "2026-12-27",
-   "slot": "morning",
-   "kind": "ppv_nudge",
-   "ref": "Roadblock: End of the Line (2016)"
-  },
-  {
-   "slot": "evening",
-   "status": "scheduled",
-   "date": "2026-12-27",
-   "kind": "reveal+daily_promo",
-   "ref": "Roadblock: End of the Line (2016)"
-  },
-  {
-   "date": "2026-12-28",
-   "slot": "morning",
-   "kind": "new_card"
-  },
-  {
-   "slot": "evening",
-   "status": "scheduled",
-   "date": "2026-12-28",
-   "kind": "ppv_teaser",
-   "ref": "Day 1 (2022)"
-  },
-  {
-   "date": "2026-12-29",
-   "slot": "morning",
-   "kind": "ppv_nudge",
-   "ref": "Day 1 (2022)"
-  }
- ]
+  "ppv_posted": [
+    "No Way Out (2000)",
+    "Survivor Series (1998)",
+    "Royal Rumble (1998)",
+    "December to Dismember (2006)",
+    "Roadblock: End of the Line (2016)",
+    "Day 1 (2022)"
+  ],
+  "questions_posted": [
+    "Held both the WWE Championship and the Intercontinental title",
+    "Member of the Spirit Squad",
+    "Held the NXT Championship",
+    "Wrestled The Rock at WrestleMania",
+    "Entered the 2001 men's Royal Rumble match",
+    "Held the European Championship",
+    "Held the WCW World Heavyweight Championship"
+  ],
+  "pending_reveal": "Day 1 (2022)",
+  "chain": [
+    {
+      "date": "2026-12-16",
+      "slot": "evening",
+      "kind": "ppv_teaser",
+      "ref": "No Way Out (2000)",
+      "status": "sent"
+    },
+    {
+      "date": "2026-12-17",
+      "slot": "morning",
+      "kind": "recap",
+      "ref": "Wrestled The Rock at WrestleMania",
+      "status": "sent"
+    },
+    {
+      "date": "2026-12-17",
+      "slot": "evening",
+      "kind": "reveal+trivia",
+      "ref": "No Way Out (2000)",
+      "question_id": "tp_wwe_ic",
+      "question": "Held both the WWE Championship and the Intercontinental title",
+      "status": "sent"
+    },
+    {
+      "date": "2026-12-18",
+      "slot": "morning",
+      "kind": "answers",
+      "question_id": "tp_wwe_ic",
+      "note": "the 7:17 am post was off-topic and deleted by the owner; replaced with the answers post",
+      "status": "sent"
+    },
+    {
+      "date": "2026-12-18",
+      "slot": "evening",
+      "kind": "trivia",
+      "question_id": "e_rr2001m",
+      "question": "Entered the 2001 men's Royal Rumble match",
+      "status": "sent"
+    },
+    {
+      "date": "2026-12-18",
+      "slot": "live",
+      "kind": "trivia_repeat",
+      "question_id": "e_rr2001m",
+      "note": "8:21 pm live SmackDown post repeating tonight's 2001 Rumble question with #SmackDown #WWE; tomorrow morning still answers e_rr2001m",
+      "status": "sent"
+    },
+    {
+      "date": "2026-12-19",
+      "slot": "morning",
+      "kind": "answers",
+      "question_id": "e_rr2001m",
+      "status": "sent"
+    },
+    {
+      "date": "2026-12-19",
+      "slot": "evening",
+      "kind": "ppv_teaser",
+      "ref": "Survivor Series (1998)",
+      "status": "scheduled"
+    },
+    {
+      "date": "2026-12-19",
+      "slot": "live",
+      "kind": "ppv_teaser_repeat",
+      "ref": "Survivor Series (1998)",
+      "note": "8:45 pm #AEWWorldsEnd post repeating tonight's PPV teaser (vacant title tie-in), no reveal; tomorrow morning stays a ppv_nudge, tomorrow evening reveals",
+      "status": "scheduled"
+    },
+    {
+      "date": "2026-12-20",
+      "slot": "morning",
+      "kind": "ppv_nudge",
+      "ref": "Survivor Series (1998)",
+      "status": "sent"
+    },
+    {
+      "date": "2026-12-20",
+      "slot": "evening",
+      "kind": "reveal+daily_promo",
+      "ref": "Survivor Series (1998)",
+      "status": "scheduled"
+    },
+    {
+      "date": "2026-12-21",
+      "slot": "morning",
+      "kind": "new_card",
+      "status": "sent"
+    },
+    {
+      "date": "2026-12-21",
+      "slot": "evening",
+      "kind": "ppv_teaser",
+      "ref": "Royal Rumble (1998)",
+      "status": "scheduled"
+    },
+    {
+      "date": "2026-12-22",
+      "slot": "morning",
+      "kind": "ppv_nudge",
+      "ref": "Royal Rumble (1998)"
+    },
+    {
+      "date": "2026-12-22",
+      "slot": "evening",
+      "kind": "reveal+smark",
+      "ref": "Royal Rumble (1998)",
+      "question_id": "spirit",
+      "question": "Member of the Spirit Squad",
+      "status": "scheduled"
+    },
+    {
+      "date": "2026-12-23",
+      "slot": "morning",
+      "kind": "answers",
+      "question_id": "spirit"
+    },
+    {
+      "date": "2026-12-23",
+      "slot": "evening",
+      "kind": "question",
+      "question_id": "t_euro",
+      "question": "Held the European Championship",
+      "status": "scheduled",
+      "note": "27 answers; hook: one of them is a McMahon (Shane McMahon)"
+    },
+    {
+      "date": "2026-12-24",
+      "slot": "morning",
+      "kind": "answers",
+      "question_id": "t_euro"
+    },
+    {
+      "slot": "evening",
+      "status": "scheduled",
+      "date": "2026-12-24",
+      "kind": "ppv_teaser",
+      "ref": "December to Dismember (2006)"
+    },
+    {
+      "date": "2026-12-25",
+      "slot": "morning",
+      "kind": "ppv_nudge",
+      "ref": "December to Dismember (2006)"
+    },
+    {
+      "slot": "evening",
+      "status": "scheduled",
+      "date": "2026-12-25",
+      "kind": "reveal+trivia",
+      "ref": "December to Dismember (2006)",
+      "question_id": "t_wcw",
+      "question": "Held the WCW World Heavyweight Championship",
+      "note": "22 answers; hook: one of them is a Hollywood actor (David Arquette)"
+    },
+    {
+      "date": "2026-12-26",
+      "slot": "morning",
+      "kind": "answers",
+      "question_id": "t_wcw"
+    },
+    {
+      "slot": "evening",
+      "status": "scheduled",
+      "date": "2026-12-26",
+      "kind": "ppv_teaser",
+      "ref": "Roadblock: End of the Line (2016)"
+    },
+    {
+      "date": "2026-12-27",
+      "slot": "morning",
+      "kind": "ppv_nudge",
+      "ref": "Roadblock: End of the Line (2016)"
+    },
+    {
+      "slot": "evening",
+      "status": "scheduled",
+      "date": "2026-12-27",
+      "kind": "reveal+daily_promo",
+      "ref": "Roadblock: End of the Line (2016)"
+    },
+    {
+      "date": "2026-12-28",
+      "slot": "morning",
+      "kind": "new_card"
+    },
+    {
+      "slot": "evening",
+      "status": "scheduled",
+      "date": "2026-12-28",
+      "kind": "ppv_teaser",
+      "ref": "Day 1 (2022)"
+    },
+    {
+      "date": "2026-12-29",
+      "slot": "morning",
+      "kind": "ppv_nudge",
+      "ref": "Day 1 (2022)"
+    }
+  ]
 }
