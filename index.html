@@ -275,7 +275,7 @@ body.ppvmode .game{padding-bottom:12px}
   <div id="pvRows"></div>
   <div class="acts"><button class="pri" id="pvShare">Copy results</button><button id="pvPractice">Practice round</button></div>
   <div class="msg" id="pvShareMsg"></div><p class="tagx">📣 Posting on X? Tag <a href="https://x.com/RopeBreakio" target="_blank" rel="noopener">@RopeBreakio</a> and we'll share our favorite scores!</p>
-  <div class="stats" id="pvStats"></div><p class="stkmsg" id="pvStkMsg"></p><p class="chres" id="pvChRes"></p>
+  <div class="keep" id="pvKeepBox"></div><div class="stats" id="pvStats"></div><p class="stkmsg" id="pvStkMsg"></p><p class="chres" id="pvChRes"></p>
   <p class="cdn" id="pvNext"></p>
  </div>
 </div>
@@ -323,6 +323,7 @@ body.ppvmode .game{padding-bottom:12px}
  <h2 id="resHead">FINAL</h2>
  <div class="total"><b id="totPts">0</b><span id="totSub">points</span></div>
  <p class="pct" id="pctMsg"></p>
+ <div id="nextUp"></div>
  <div id="rows"></div>
  <h3 class="allh">Every possible answer</h3>
  <p class="alt">Tap a question to see every correct answer, its rarity, and how much momentum it was worth.</p>
@@ -331,8 +332,8 @@ body.ppvmode .game{padding-bottom:12px}
  <div class="acts"><button class="pri" id="shareImgBtn">Share my result</button><button id="shareBtn">Copy results</button><button id="ydayBtn">Yesterday's game</button><button id="practiceBtn">Practice game</button></div>
  <div class="msg" id="shareMsg"></div><p class="tagx">📣 Posting on X? Tag <a href="https://x.com/RopeBreakio" target="_blank" rel="noopener">@RopeBreakio</a> and we'll share our favorite scores!</p>
  <a class="xpro" href="https://www.hikeline.io/?ref=ropebreak" target="_blank" rel="noopener"><span class="ic">🏈</span><span>Football fan too? Play <b>Hikeline</b>, our free daily NFL trivia game</span><span class="xgo">›</span></a>
- <div class="stats" id="stats"></div><p class="stkmsg" id="stkMsg"></p><p class="chres" id="chRes"></p>
- <p class="cdn" id="nextGame"></p>
+ <div class="keep" id="keepBox"></div><div class="stats" id="stats"></div><p class="stkmsg" id="stkMsg"></p><p class="chres" id="chRes"></p>
+ <p class="cdn" id="nextGame"></p><p class="tease" id="tmrTease"></p>
 </section>
 
 <style>
@@ -615,7 +616,7 @@ function chGet(){try{return JSON.parse(localStorage.getItem(CH_KEY))}catch(e){re
 function chVerdict(m,g,mine,max){const c=chGet();if(!c||c.m!==m||+c.g!==+g)return '';const who=c.n||'Your friend',esc2=x=>String(x).replace(/[&<>"]/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[ch]));
  return mine>c.vs?`🏆 You beat ${esc2(who)}! ${mine} to ${c.vs}. Send it back and tell them.`:mine===c.vs?`🤝 Dead heat with ${esc2(who)}: ${mine} to ${c.vs}. Send a rematch!`:`😤 ${esc2(who)} wins this one, ${c.vs} to ${mine}. Come back tomorrow for revenge.`}
 function stkLine(st,today){if(!st||st.last!==today||!st.streak)return '';return st.streak>=2?`🔥 ${st.streak}-day streak! Come back tomorrow to make it ${st.streak+1}.`:'🔥 Streak started! Come back tomorrow to keep it going.'}
-Object.assign(window,{CH_KEY,chLink,chGet,chVerdict,stkLine});
+Object.assign(window,{CH_KEY,chLink,chGet,chVerdict,stkLine,RB_played:m=>!!(store.get('day:'+m+':'+today)||(m==='daily'&&store.get('day:'+today)))});
 const store={get(k){try{return JSON.parse(localStorage.getItem(KEY+k))}catch(e){return null}},set(k,v){try{localStorage.setItem(KEY+k,JSON.stringify(v))}catch(e){}}};
 function shuffled(seed,list){const r=rng(seed);const a=(list||CATS).slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
 function difficulty(c){return c.d||'medium'}
@@ -642,11 +643,12 @@ function gameCats(day,mode){
 // No repeats across question updates: the weekly refresh changes the pools, which reshuffles the cycle order.
 // When a new day's card is created, swap out any question that was already used within the last full pass
 // of its pool (pool size / questions used per day), taking the next unused one from the same pool instead.
-let HIST=null;
-async function freshCard(dayIdx,mode,byId){
+const HC={};
+async function freshCard(dayIdx,mode,byId,before=today){
  const cs=dailyCats(dayIdx,mode);
  try{
-  if(!HIST){const {data,error}=await sb.from('daily_games').select('game_day,ids').lt('game_day',today).order('game_day',{ascending:false}).limit(1000);if(error)return cs;HIST=data||[]}
+  if(!HC[before]){const {data,error}=await sb.from('daily_games').select('game_day,ids').lt('game_day',before).order('game_day',{ascending:false}).limit(1000);if(error)return cs;HC[before]=data||[]}
+  const HIST=HC[before];
   const per={easy:PLAYS-1,medium:1,hard:PLAYS},used={easy:new Set(),medium:new Set(),hard:new Set()};
   const days=[...new Set(HIST.map(r=>r.game_day))];
   HIST.forEach(r=>(r.ids||[]).forEach(id=>{const c=byId[id];if(!c)return;const d=difficulty(c);if(!used[d])return;
@@ -668,6 +670,24 @@ async function loadSchedule(){
  for(const m of ['daily','bk']){const k=today+':'+m;
   if(!SCHED[k]){const cs=await freshCard(Math.max(0,dayNum-1),m,byId);SCHED[k]=cs;sb.from('daily_games').insert({game_day:today,mode:m,ids:cs.map(c=>c.id)}).then(()=>{},()=>{})}}
  if(G&&!G.practice&&G.i===0&&!(G.p&&G.p.live)&&!G.res.length&&G.cats!==SCHED[today+':'+G.mode])G.cats=SCHED[today+':'+G.mode];
+}
+// ===== TOMORROW TEASER. Works out tomorrow's card the same way the first visitor would (and saves it early
+// when allowed), then names one topic from it, never a question's answers.
+const TOPICS=[[/royal rumble/i,'a Royal Rumble'],[/wrestlemania/i,'a WrestleMania'],[/summerslam/i,'a SummerSlam'],[/survivor series/i,'a Survivor Series'],[/money in the bank/i,'a Money in the Bank'],[/king of the ring/i,'a King of the Ring'],[/hall of fame/i,'a Hall of Fame'],[/intercontinental/i,'an Intercontinental title'],[/european/i,'a European title'],[/cruiserweight/i,'a Cruiserweight title'],[/hardcore/i,'a Hardcore title'],[/united states/i,'a US title'],[/tag team/i,'a tag team'],[/women/i,"a women's wrestling"],[/\bnxt\b/i,'an NXT'],[/\baew\b/i,'an AEW'],[/\bwcw\b/i,'a WCW'],[/\becw\b/i,'an ECW'],[/\btna\b|impact/i,'a TNA'],[/world heavyweight|wwe champion/i,'a world title']];
+async function tomorrowTeaser(mode){
+ const t=new Date(today+'T12:00');t.setDate(t.getDate()+1);
+ const TMR=`${t.getFullYear()}-${String(t.getMonth()+1).padStart(2,'0')}-${String(t.getDate()).padStart(2,'0')}`;
+ const nm=mode==='bk'?'SMARK':'Daily',plain=`👀 Tomorrow's ${nm} card: 7 brand-new questions.`;
+ try{
+  if(!LIVE())return plain;
+  const byId={};CATS.forEach(c=>byId[c.id]=c);let cs=null;
+  const {data}=await sb.from('daily_games').select('ids').eq('game_day',TMR).eq('mode',mode).maybeSingle();
+  if(data&&data.ids){cs=data.ids.map(i=>byId[i]);if(!cs.every(Boolean))cs=null}
+  if(!cs){cs=await freshCard(dayNum,mode,byId,TMR);sb.from('daily_games').insert({game_day:TMR,mode,ids:cs.map(c=>c.id)}).then(()=>{},()=>{})}
+  const w=specialFor(TMR);if(w)return `👀 Tomorrow starts ${w.tag}!`;
+  for(const c of cs)for(const [re,label] of TOPICS)if(re.test(c.t))return `👀 Tomorrow's ${nm} card has ${label} question.`;
+  return plain;
+ }catch(e){return plain}
 }
 // ===== SPECIAL WEEKS. During a themed week the Daily card comes from that theme's questions
 // (6 easy + 1 medium, no repeats across the week) and SMARK mixes in 2 themed hard questions.
@@ -840,7 +860,9 @@ function show(res,practice){
  $('stats').innerHTML=st?[['Played',st.played],['Streak',st.streak],['Best',st.best]].map(([k,v])=>`<div><b>${v}</b><span>${k}</span></div>`).join(''):'';
  const label=`${MODE==='bk'?'SMARK':'DAILY'} ${practice==='yday'?'#'+Math.max(1,dayNum-1)+' (YESTERDAY)':practice?'PRACTICE':'#'+dayNum}`;
  const shareTxt=()=>`Ropebreak ${label.replace('DAILY','Daily')}: ${tot} pts\n${res.map(emoji).join('')}${LASTPCT&&!practice?'\n'+LASTPCT:''}\nCan you beat me? 🤼 ${practice?location.origin+location.pathname:chLink(MODE==='bk'?'s':'d',dayNum,tot)} @RopeBreakio`;
- $('stkMsg').textContent=practice?'':stkLine(st,today);$('chRes').textContent=practice?'':chVerdict(MODE==='bk'?'s':'d',dayNum,tot);
+ $('stkMsg').textContent=practice?'':stkLine(st,today);
+ if(!practice)tomorrowTeaser(MODE).then(t=>{$('tmrTease').textContent=t});else $('tmrTease').textContent='';
+ (window.RB_after||((...a)=>{window.__rbPend=a}))('main',MODE,practice);$('chRes').textContent=practice?'':chVerdict(MODE==='bk'?'s':'d',dayNum,tot);
  $('shareBtn').onclick=async()=>{
   const txt=shareTxt();
   try{await navigator.clipboard.writeText(txt);$('shareMsg').textContent='Copied. Paste it in your group chat.'}catch(e){$('shareMsg').textContent=txt}
@@ -1125,7 +1147,7 @@ function finish(already){
  $('pvTot').textContent=tot;$('pvSub').textContent=`of ${P.res.length*3} points`;
  $('pvRows').innerHTML=P.res.map(r=>`<div class="pvrow"><span class="c">${esc(r.n)}</span><span class="y">${r.pts?'+'+r.pts:'0'}</span><span class="a">${r.pts?'Got it on match '+r.k:'Missed'}</span></div>`).join('');
  const s=st.get('stats');$('pvStkMsg').textContent=P.practice?'':stkLine(s,today);$('pvChRes').textContent=P.practice?'':chVerdict('p',day+1,tot);$('pvStats').innerHTML=s?[['Played',s.played],['Streak',s.streak],['Best',s.best]].map(([k,v])=>`<div><b>${v}</b><span>${k}</span></div>`).join(''):'';
- pvCountdown();
+ pvCountdown();(window.RB_after||((...a)=>{window.__rbPend=a}))('ppv','ppv',P.practice);
  $('pvShare').onclick=async()=>{const t=`Ropebreak · Name that PPV ${P.practice?'(practice)':'#'+(day+1)}: ${tot}/${P.res.length*3}\n${P.res.map(EMO).join('')}\nCan you beat me? 🤼 ${P.practice?location.origin+location.pathname:chLink('p',day+1,tot)} @RopeBreakio`;
   try{await navigator.clipboard.writeText(t);$('pvShareMsg').textContent='Copied. Paste it in your group chat.'}catch(e){$('pvShareMsg').textContent=t}};
  $('pvPractice').onclick=()=>{startPPV(true);scrollTo({top:0,behavior:'smooth'})}}
@@ -1199,6 +1221,82 @@ setInterval(()=>{const p=Object.fromEntries(new Intl.DateTimeFormat('en-US',{tim
 const h=window.__startHash||'';
 if(h==='#smark')go('bk');else if(h==='#ppv')go('ppv');else if(h==='#daily')go('daily');else home();
 }
+</script>
+<style>
+#nextUp:empty,.keep:empty,.tease:empty{display:none}
+.nextup{display:block;width:100%;margin:14px 0 6px;padding:16px;border-radius:8px;border:0;border-bottom:5px solid #9b1c1c;background:#e03131;color:#fff;font:400 14px/1.5 'Press Start 2P',monospace;cursor:pointer;text-align:center}
+.nextup small{display:block;margin-top:6px;font:600 15px/1.3 Barlow,system-ui,sans-serif;opacity:.92}
+.nextup.dy{background:var(--gold);color:#1a1300;border-bottom-color:#c99700}
+.keep{margin:14px 0;padding:14px;border:2px solid var(--line);border-radius:8px;background:var(--card);font-size:15px;line-height:1.45}
+.keep p{margin:0 0 10px}.keep p:last-child{margin-bottom:0}
+.keep button.kb{display:block;width:100%;margin:8px 0 0;padding:12px;border-radius:6px;border:0;border-bottom:4px solid #c99700;background:var(--gold);color:#1a1300;font:400 11px/1.5 'Press Start 2P',monospace;cursor:pointer}
+.keep button.lk{background:none;border:0;padding:0;color:inherit;text-decoration:underline;font:inherit;font-size:13px;opacity:.8;cursor:pointer}
+.tease{text-align:center;font-weight:700;color:#8a5a00;margin:8px 0 0}
+</style>
+<script>
+// ===== KEEP PLAYERS COMING BACK: SMARK/Daily nudge, Add to Home Screen, daily reminder notifications
+(function(){
+const VAPID='BJ7hujpLl3dWXAWytAVt623OGMHnfWzszxFWsGIE6bXUyr7hXYMIieIWkvILE3Ep6AsZwduJ5s79CSYD2LKE_5E',SBU='https://ndgjzdgwimwnrbebqwhe.supabase.co/rest/v1/rpc/',SBK='sb_publishable_uze4PP_wzNp41YPL5Sizcw_rBV6MZld';
+const ls={get:k=>{try{return localStorage.getItem('ropebreak:'+k)}catch(e){return null}},set:(k,v)=>{try{localStorage.setItem('ropebreak:'+k,v)}catch(e){}}};
+const UA=navigator.userAgent,IOS=/iphone|ipad|ipod/i.test(UA)||(/Macintosh/.test(UA)&&navigator.maxTouchPoints>1);
+const STANDALONE=()=>matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
+const PUSH_OK=()=>'serviceWorker' in navigator&&'PushManager' in window&&'Notification' in window;
+let REG=null,BIP=null;
+if('serviceWorker' in navigator)navigator.serviceWorker.register('/sw.js').then(r=>REG=r).catch(()=>{});
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();BIP=e;refresh()});
+addEventListener('appinstalled',()=>{ls.set('a2hs','done');refresh()});
+const rpc=(fn,body)=>fetch(SBU+fn,{method:'POST',headers:{apikey:SBK,Authorization:'Bearer '+SBK,'Content-Type':'application/json'},body:JSON.stringify(body)});
+const b64=s=>{const p='='.repeat((4-s.length%4)%4),r=atob((s+p).replace(/-/g,'+').replace(/_/g,'/'));return Uint8Array.from(r,c=>c.charCodeAt(0))};
+async function subscribe(){
+ try{
+  const reg=REG||await navigator.serviceWorker.register('/sw.js');await navigator.serviceWorker.ready;
+  const perm=await Notification.requestPermission();if(perm!=='granted'){ls.set('push','no');return false}
+  const sub=(await reg.pushManager.getSubscription())||await reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:b64(VAPID)});
+  const j=sub.toJSON(),r=await rpc('push_sub',{e:j.endpoint,p:j.keys.p256dh,a:j.keys.auth});
+  if(!r.ok)throw new Error('save failed');ls.set('push','on');return true
+ }catch(e){return false}
+}
+async function unsubscribe(){
+ try{const reg=REG||await navigator.serviceWorker.getRegistration();const sub=reg&&await reg.pushManager.getSubscription();
+  if(sub){await rpc('push_unsub',{e:sub.endpoint});await sub.unsubscribe()}}catch(e){}
+ ls.set('push','no');
+}
+let LAST=null;
+function refresh(){if(LAST)render(...LAST)}
+function render(where,mode,practice){
+ // 1) Next game nudge (Daily <-> SMARK), only on today's real game
+ const nu=document.getElementById('nextUp');
+ if(where==='main'&&nu){
+  const other=mode==='daily'?'bk':'daily';
+  if(practice||!window.RB_played||RB_played(other))nu.innerHTML='';
+  else nu.innerHTML=mode==='daily'
+   ?'<button class="nextup" id="nuGo">READY FOR SMARK? 🟥<small>7 harder questions for the die-hards. Same 35 seconds.</small></button>'
+   :'<button class="nextup dy" id="nuGo">NOW PLAY THE DAILY 🟨<small>Today\'s 7-question card. Keep your streak going.</small></button>';
+  const g=document.getElementById('nuGo');if(g)g.onclick=()=>{document.getElementById(other==='bk'?'mBk':'mDaily').click();scrollTo({top:0,behavior:'smooth'})};
+ }
+ // 2) Home Screen + reminders
+ const box=document.getElementById(where==='ppv'?'pvKeepBox':'keepBox');if(!box)return;
+ if(practice){box.innerHTML='';return}
+ const parts=[];
+ const pushState=ls.get('push'),canPush=PUSH_OK()&&Notification.permission!=='denied';
+ const a2=ls.get('a2hs'),snoozed=a2==='done'||(+a2&&Date.now()-a2<3*864e5);
+ if(!STANDALONE()&&!snoozed){
+  if(BIP)parts.push('<p>📲 <b>Never miss a card.</b> Add Ropebreak to your Home Screen and it opens like an app.</p><button class="kb" id="kInstall">ADD TO HOME SCREEN</button>');
+  else if(IOS)parts.push('<p>📲 <b>Never miss a card.</b> Add Ropebreak to your Home Screen: tap <b>Share</b> <span aria-hidden="true">⬆️</span> at the bottom of Safari, then <b>Add to Home Screen</b>.'+(PUSH_OK()?'':' Then open it from there to turn on daily reminders.')+'</p>');
+  if(BIP||IOS)parts.push('<p><button class="lk" id="kNo">Not now</button></p>');
+ }
+ if(canPush&&pushState!=='on')parts.push('<p>🔔 <b>Get a reminder</b> when the new card drops each day. One notification a day, turn it off anytime.</p><button class="kb" id="kPush">REMIND ME DAILY</button>');
+ else if(PUSH_OK()&&pushState==='on')parts.push('<p>🔔 Daily reminders are on. <button class="lk" id="kOff">Turn off</button></p>');
+ box.innerHTML=parts.join('');
+ const on=(id,fn)=>{const el=box.querySelector('#'+id);if(el)el.onclick=fn};
+ on('kInstall',async()=>{if(!BIP)return;BIP.prompt();try{const c=await BIP.userChoice;if(c&&c.outcome==='accepted')ls.set('a2hs','done')}catch(e){}BIP=null;refresh()});
+ on('kNo',()=>{ls.set('a2hs',String(Date.now()));refresh()});
+ on('kPush',async e=>{e.target.disabled=true;e.target.textContent='ONE SEC…';const ok=await subscribe();refresh();if(!ok&&Notification.permission!=='granted'){box.insertAdjacentHTML('beforeend','<p>No problem. You can turn reminders on later from here.</p>')}else if(!ok){box.insertAdjacentHTML('beforeend','<p>Could not turn on reminders right now. Try again later.</p>')}});
+ on('kOff',async()=>{await unsubscribe();refresh()});
+}
+window.RB_after=(where,mode,practice)=>{LAST=[where,mode,practice];render(where,mode,practice)};
+if(window.__rbPend)RB_after(...window.__rbPend);
+})();
 </script>
 </body>
 </html>
