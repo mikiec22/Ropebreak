@@ -1100,7 +1100,10 @@ function eventsFor(d){const out=[];let pos=d*PER;while(out.length<PER){const c=c
 // autocomplete names
 const NAMES=[...new Set(PPV.flatMap(e=>[e[2],...e[3]]))].sort((a,b)=>a.localeCompare(b));
 const COUNT={};PPV.forEach(e=>[e[2],...e[3]].forEach(n=>COUNT[n]=(COUNT[n]||0)+1));
+// A known series name counts for its themed editions, e.g. "No Way Out" for "No Way Out of Texas: In Your House" (the year still has to match)
+const SER=new Set(NAMES.map(nrm).filter(s=>s.length>=6));
 function nameOk(e,raw){const g=nrm(raw);if(g.length<2)return false;const keys=[e[2],...e[3]].map(nrm);if(keys.includes(g))return true;
+ if(SER.has(g)&&keys.some(k=>k.startsWith(g)&&/^(of|in|at)[a-z]/.test(k.slice(g.length))))return true;
  return keys.some(k=>k.length>=8&&lev(g,k)<=2)}
 // year select
 $('pvYear').innerHTML='<option value="">Year</option>'+Array.from({length:Y1-Y0+1},(_,i)=>Y1-i).map(y=>`<option>${y}</option>`).join('');
