@@ -128,13 +128,14 @@
    "ref": "Royal Rumble (1998)",
    "question_id": "spirit",
    "question": "Member of the Spirit Squad",
-   "status": "scheduled"
+   "status": "sent"
   },
   {
    "date": "2026-12-23",
    "slot": "morning",
    "kind": "answers",
-   "question_id": "spirit"
+   "question_id": "spirit",
+   "status": "sent"
   },
   {
    "date": "2026-12-23",
