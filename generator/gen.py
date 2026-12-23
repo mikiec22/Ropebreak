@@ -142,6 +142,9 @@ for x in Q:
     if x['kind'] == 'rumble': WREST |= x['p']
 # birthplace (Wikidata)
 B = json.load(open('raw/birth.json'))
+# Corrections where Wikidata's birthplace is wrong (checked against Wikipedia; reported by players)
+BIRTH_FIX = {'Ken Anderson (wrestler)': {'country': 'United States', 'state': 'Wisconsin'}}  # Mr. Kennedy: Wisconsin Rapids, WI
+for _p, _v in BIRTH_FIX.items(): B[_p] = {**B.get(_p, {}), **_v}
 allpeople = set(p for x in Q for p in x['p'])
 groups = {'hof': hof_all, 'wm': wm_all, 'rr': set().union(*rr_dec.values()) if rr_dec else set(),
           'world': title_people.get('wwe', set()) | title_people.get('whc02', set()) | title_people.get('univ', set()) | title_people.get('whc23', set()) | title_people.get('wcw', set()),
