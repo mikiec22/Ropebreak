@@ -5,7 +5,8 @@
   "Royal Rumble (1998)",
   "December to Dismember (2006)",
   "Roadblock: End of the Line (2016)",
-  "Day 1 (2022)"
+  "Day 1 (2022)",
+  "Armageddon (1999)"
  ],
  "questions_posted": [
   "Held both the WWE Championship and the Intercontinental title",
@@ -14,9 +15,11 @@
   "Wrestled The Rock at WrestleMania",
   "Entered the 2001 men's Royal Rumble match",
   "Held the European Championship",
-  "Held the WCW World Heavyweight Championship"
+  "Held the WCW World Heavyweight Championship",
+  "Wrestler born in Ireland",
+  "Held the ECW World Heavyweight Championship"
  ],
- "pending_reveal": "Day 1 (2022)",
+ "pending_reveal": null,
  "chain": [
   {
    "date": "2026-12-16",
@@ -218,6 +221,51 @@
    "slot": "morning",
    "kind": "ppv_nudge",
    "ref": "Day 1 (2022)"
+  },
+  {
+   "date": "2026-12-29",
+   "slot": "evening",
+   "kind": "reveal+smark",
+   "ref": "Day 1 (2022)",
+   "question_id": "b_ireland",
+   "question": "Wrestler born in Ireland",
+   "status": "scheduled",
+   "note": "6 answers"
+  },
+  {
+   "date": "2026-12-30",
+   "slot": "morning",
+   "kind": "answers",
+   "question_id": "b_ireland"
+  },
+  {
+   "date": "2026-12-30",
+   "slot": "evening",
+   "kind": "ppv_teaser",
+   "ref": "Armageddon (1999)",
+   "status": "scheduled"
+  },
+  {
+   "date": "2026-12-31",
+   "slot": "morning",
+   "kind": "ppv_nudge",
+   "ref": "Armageddon (1999)"
+  },
+  {
+   "date": "2026-12-31",
+   "slot": "evening",
+   "kind": "reveal+trivia",
+   "ref": "Armageddon (1999)",
+   "question_id": "t_ecw",
+   "question": "Held the ECW World Heavyweight Championship",
+   "status": "scheduled",
+   "note": "32 answers; hook: one of them is Mr. McMahon"
+  },
+  {
+   "date": "2027-01-01",
+   "slot": "morning",
+   "kind": "answers",
+   "question_id": "t_ecw"
   }
  ]
 }

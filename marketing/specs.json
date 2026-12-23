@@ -1,73 +1,30 @@
 {
- "d24_ppv": {
+ "d29_smark": {
+  "type": "q",
+  "theme": "sm",
+  "title": "SMARK CHALLENGE",
+  "chip": "SMARK",
+  "label": "NAME ONE WRESTLER...",
+  "question": "Born in Ireland",
+  "sub": "6 answers. How many can you get?",
+  "pills": ["HARD MODE", "6 ANSWERS"]
+ },
+ "d30_ppv": {
   "type": "ppv",
   "clues": [
-   [
-    "Stevie Richards vs. René Duprée",
-    ""
-   ],
-   [
-    "Daivari vs. Tommy Dreamer",
-    ""
-   ],
-   [
-    "Bobby Lashley vs. Big Show (c), Test, Rob Van Dam, Hardcore Holly, and CM Punk",
-    "Extreme Elimination Chamber for the ECW World Championship"
-   ]
+   ["Val Venis vs. The British Bulldog (c) vs. D'Lo Brown", "Triple threat match for the WWF European Championship"],
+   ["Big Show (c) vs. Big Boss Man", "For the WWF Championship"],
+   ["Triple H vs. Mr. McMahon", ""]
   ]
  },
- "d25_trivia": {
+ "d31_trivia": {
   "type": "q",
   "theme": "dy",
-  "title": "SMACKDOWN TRIVIA",
+  "title": "TRIVIA NIGHT",
   "chip": "DAILY",
   "label": "NAME ONE WRESTLER WHO...",
-  "question": "Held the WCW World Heavyweight Championship",
-  "sub": "22 answers. One of them is a Hollywood actor.",
-  "pills": [
-   "35 SEC",
-   "3 MISSES",
-   "GET THE 1-2-3"
-  ]
- },
- "d26_ppv": {
-  "type": "ppv",
-  "clues": [
-   [
-    "Rusev vs. Big Cass",
-    ""
-   ],
-   [
-    "Charlotte Flair vs. Sasha Banks (c)",
-    "30-minute Iron Woman match for the Women's Championship"
-   ],
-   [
-    "Kevin Owens (c) vs. Roman Reigns",
-    "For the WWE Universal Championship"
-   ]
-  ]
- },
- "d27_daily": {
-  "type": "daily",
-  "title": "CAN YOU GO 7 FOR 7?",
-  "question": "7 rounds. 35 seconds each. Name wrestlers, get the 1‑2‑3.",
-  "sub": "Post your score and tag @RopeBreakio"
- },
- "d28_ppv": {
-  "type": "ppv",
-  "clues": [
-   [
-    "Drew McIntyre vs. Madcap Moss",
-    ""
-   ],
-   [
-    "The Usos (c) vs. The New Day",
-    "For the tag team championship"
-   ],
-   [
-    "Brock Lesnar vs. Big E (c), Bobby Lashley, Kevin Owens, and Seth Rollins",
-    "Fatal five-way match for the WWE Championship"
-   ]
-  ]
+  "question": "Held the ECW World Heavyweight Championship",
+  "sub": "32 answers. One of them is Mr. McMahon himself.",
+  "pills": ["35 SEC", "3 MISSES", "GET THE 1-2-3"]
  }
 }
