@@ -158,7 +158,7 @@
   },
   {
    "slot": "evening",
-   "status": "scheduled",
+   "status": "sent",
    "date": "2026-12-24",
    "kind": "ppv_teaser",
    "ref": "December to Dismember (2006)"
@@ -167,7 +167,8 @@
    "date": "2026-12-25",
    "slot": "morning",
    "kind": "ppv_nudge",
-   "ref": "December to Dismember (2006)"
+   "ref": "December to Dismember (2006)",
+   "status": "sent"
   },
   {
    "slot": "evening",
