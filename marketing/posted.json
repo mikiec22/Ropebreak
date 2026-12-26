@@ -172,7 +172,7 @@
   },
   {
    "slot": "evening",
-   "status": "scheduled",
+   "status": "sent",
    "date": "2026-12-25",
    "kind": "reveal+trivia",
    "ref": "December to Dismember (2006)",
@@ -184,7 +184,8 @@
    "date": "2026-12-26",
    "slot": "morning",
    "kind": "answers",
-   "question_id": "t_wcw"
+   "question_id": "t_wcw",
+   "status": "sent"
   },
   {
    "slot": "evening",
