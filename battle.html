@@ -429,7 +429,7 @@ async function connect(code){
  ch=sb.channel('rb-battle-'+code,{config:{broadcast:{self:false}}});
  ch.on('broadcast',{event:'state'},p=>{if(!HOST)onState(p.payload)});
  ch.on('broadcast',{event:'msg'},p=>{if(HOST)onMsg(p.payload)});
- await new Promise((ok,no)=>{let done=false;setTimeout(()=>{if(!done){done=true;$('conn').classList.remove('hidden');no(new Error('timeout'))}},10000);ch.subscribe(st=>{
+ await new Promise((ok,no)=>{let done=false;setTimeout(()=>{if(!done){done=true;$('conn').classList.remove('hidden');no(new Error('timeout'))}},20000);ch.subscribe(st=>{
   if(st==='SUBSCRIBED'){$('conn').classList.add('hidden');if(HOST)broadcast();else send('msg',{t:'hello',pid:ME.pid});if(!done){done=true;ok()}}
   else if(st==='CHANNEL_ERROR'||st==='TIMED_OUT'||st==='CLOSED'){$('conn').classList.remove('hidden');if(!done){done=true;no(new Error(st))}}})});
 }
