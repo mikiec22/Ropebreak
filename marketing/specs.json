@@ -1,30 +1,34 @@
 {
- "d29_smark": {
+ "j01_ppv": {
+  "type": "ppv",
+  "clues": [
+   ["Shawn Michaels vs. Chris Jericho", ""],
+   ["Team Angle (c) vs. Rhyno and Chris Benoit vs. Los Guerreros", "Triple threat tag team match for the WWE Tag Team Championship"],
+   ["Brock Lesnar vs. Kurt Angle (c)", ""]
+  ]
+ },
+ "j02_daily": {
+  "type": "daily",
+  "title": "CAN YOU GO 7 FOR 7?",
+  "question": "7 rounds. 35 seconds each. Name wrestlers, get the 1‑2‑3.",
+  "sub": "Post your score and tag @RopeBreakio"
+ },
+ "j03_ppv": {
+  "type": "ppv",
+  "clues": [
+   ["AJ Lee (c) vs. Natalya", "For the WWE Divas Championship"],
+   ["Cody Rhodes and Goldust (c) vs. Big Show and Rey Mysterio vs. The Real Americans vs. RybAxel", "Fatal four-way tag team elimination match for the WWE Tag Team Championship"],
+   ["Randy Orton (WWE) vs. John Cena (World)", "To unify the WWE Championship and World Heavyweight Championship"]
+  ]
+ },
+ "j04_smark": {
   "type": "q",
   "theme": "sm",
   "title": "SMARK CHALLENGE",
   "chip": "SMARK",
-  "label": "NAME ONE WRESTLER...",
-  "question": "Born in Ireland",
-  "sub": "6 answers. How many can you get?",
-  "pills": ["HARD MODE", "6 ANSWERS"]
- },
- "d30_ppv": {
-  "type": "ppv",
-  "clues": [
-   ["Val Venis vs. The British Bulldog (c) vs. D'Lo Brown", "Triple threat match for the WWF European Championship"],
-   ["Big Show (c) vs. Big Boss Man", "For the WWF Championship"],
-   ["Triple H vs. Mr. McMahon", ""]
-  ]
- },
- "d31_trivia": {
-  "type": "q",
-  "theme": "dy",
-  "title": "TRIVIA NIGHT",
-  "chip": "DAILY",
   "label": "NAME ONE WRESTLER WHO...",
-  "question": "Held the ECW World Heavyweight Championship",
-  "sub": "32 answers. One of them is Mr. McMahon himself.",
-  "pills": ["35 SEC", "3 MISSES", "GET THE 1-2-3"]
+  "question": "Held both the WWE Championship and the AEW World Championship",
+  "sub": "Only 4 answers. How many can you get?",
+  "pills": ["HARD MODE", "4 ANSWERS"]
  }
 }

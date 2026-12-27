@@ -6,7 +6,9 @@
   "December to Dismember (2006)",
   "Roadblock: End of the Line (2016)",
   "Day 1 (2022)",
-  "Armageddon (1999)"
+  "Armageddon (1999)",
+  "WrestleMania XIX (2003)",
+  "TLC: Tables, Ladders & Chairs (2013)"
  ],
  "questions_posted": [
   "Held both the WWE Championship and the Intercontinental title",
@@ -17,7 +19,8 @@
   "Held the European Championship",
   "Held the WCW World Heavyweight Championship",
   "Wrestler born in Ireland",
-  "Held the ECW World Heavyweight Championship"
+  "Held the ECW World Heavyweight Championship",
+  "Held both the WWE Championship and the AEW World Championship"
  ],
  "pending_reveal": null,
  "chain": [
@@ -270,6 +273,60 @@
    "slot": "morning",
    "kind": "answers",
    "question_id": "t_ecw"
+  },
+  {
+   "date": "2027-01-01",
+   "slot": "evening",
+   "kind": "ppv_teaser",
+   "ref": "WrestleMania XIX (2003)",
+   "status": "scheduled"
+  },
+  {
+   "date": "2027-01-02",
+   "slot": "morning",
+   "kind": "ppv_nudge",
+   "ref": "WrestleMania XIX (2003)"
+  },
+  {
+   "date": "2027-01-02",
+   "slot": "evening",
+   "kind": "reveal+daily_promo",
+   "ref": "WrestleMania XIX (2003)",
+   "status": "scheduled"
+  },
+  {
+   "date": "2027-01-03",
+   "slot": "morning",
+   "kind": "new_card"
+  },
+  {
+   "date": "2027-01-03",
+   "slot": "evening",
+   "kind": "ppv_teaser",
+   "ref": "TLC: Tables, Ladders & Chairs (2013)",
+   "status": "scheduled"
+  },
+  {
+   "date": "2027-01-04",
+   "slot": "morning",
+   "kind": "ppv_nudge",
+   "ref": "TLC: Tables, Ladders & Chairs (2013)"
+  },
+  {
+   "date": "2027-01-04",
+   "slot": "evening",
+   "kind": "reveal+smark",
+   "ref": "TLC: Tables, Ladders & Chairs (2013)",
+   "question_id": "tp_wwe_aew",
+   "question": "Held both the WWE Championship and the AEW World Championship",
+   "status": "scheduled",
+   "note": "4 answers"
+  },
+  {
+   "date": "2027-01-05",
+   "slot": "morning",
+   "kind": "answers",
+   "question_id": "tp_wwe_aew"
   }
  ]
 }
