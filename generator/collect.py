@@ -48,3 +48,9 @@ for k,v in list(ev.items()):
     if len(v['p'])<8: print('SMALL',k,len(v['p']))
 print('events',len(ev),'titles',len(tit))
 print({k:len(v['p']) for k,v in ev.items() if k.startswith(('rr','wm1','wm4'))})
+# every linked name, so resolve2/resolve3 can match new wrestlers from new shows
+_T=set(json.load(open('raw/alltargets.json'))) if os.path.exists('raw/alltargets.json') else set()
+for _e in ev.values(): _T|={t for t,x in _e['p']}
+for _d in tit.values():
+    for _r in _d['r']: _T|={t for t,x in _r['p']}
+json.dump(sorted(_T),open('raw/alltargets.json','w'))

@@ -49,11 +49,11 @@ def info(t):
     return 5, t
 
 texts = collections.defaultdict(collections.Counter)   # canonical -> link texts used
-def add(target, text):
+def add(target, text, w=1):
     c = canon(target)
     if not c: return None
     txt = re.sub(r'\s+', ' ', text.replace('"', '').replace("''", '')).strip()
-    if txt and '&' not in txt and not re.search(r'\band\b', txt): texts[c][txt] += 1
+    if txt and '&' not in txt and not re.search(r'\band\b', txt): texts[c][txt] += w
     return c
 
 # ---------- containers: each becomes one or more questions ----------
@@ -92,7 +92,8 @@ for a, b in itertools.combinations(major, 2):
 # events
 wm_all, wm_dec, rr_dec = set(), collections.defaultdict(set), collections.defaultdict(set)
 for eid, e in COL['events'].items():
-    ps = set(add(t, x) for t, x in e['p'])
+    # names from WCW/ECW/TNA/AEW-only shows only count when WWE pages never name the person (keeps 'Mr. Kennedy', not 'Mr. Anderson')
+    ps = set(add(t, x, 0.001 if eid.startswith('x') and e['tier'] == 3 else 1) for t, x in e['p'])
     ps.discard(None)
     m = re.search(r'(19|20)\d\d', e['name'])
     year = int(m.group(0)) if m else None
@@ -163,6 +164,24 @@ for pl, ps in places.items():
     for g, gp in groups.items():
         q('bx_%s_%s' % (slug, g), 'Born in %s %s' % (pl, gname[g]), ps & gp, 'birth_x', 2000, 1, minn=4)
 
+SHORT_T = {'whc02': 'the World Heavyweight Championship (2002–2013)', 'wwomen': "the original WWE Women's Championship",
+           'wwomen16': "the Raw Women's Championship (2016 version)", 'wworld': "the SmackDown Women's Championship (2016 version)", 'tna': 'the TNA World Championship'}
+# birth year (Wikidata): "Born in the 1970s", "Born in the 1980s and held the Intercontinental Championship", "Born in 1977"
+born = {p: B[p]['born'] for p in allpeople if p in WREST and B.get(p, {}).get('born', 0) >= 1920}
+bdec = collections.defaultdict(set); byear = collections.defaultdict(set)
+for p, y in born.items(): bdec[y // 10 * 10].add(p); byear[y].add(p)
+for d, ps in bdec.items():
+    q('bd_%d' % d, 'Wrestler born in the %ds' % d, ps, 'birth', 2000, 1, minn=5)
+    for g, gp in groups.items():
+        q('bdx_%d_%s' % (d, g), 'Born in the %ds %s' % (d, gname[g]), ps & gp, 'birth_x', 2000, 1, minn=4)
+    for pl, pps in places.items():
+        if len(pps) >= 15:
+            q('bdp_%d_%s' % (d, re.sub(r'\W+', '', pl.lower())), 'Born in %s in the %ds' % (pl, d), ps & pps, 'birth_x', 2000, 1, minn=4)
+    for tid, tp in title_people.items():
+        if TIER.get(tid, 3) <= 2 and tid not in ('ic', 'us'):
+            q('bdt_%d_%s' % (d, tid), 'Born in the %ds and won %s' % (d, SHORT_T.get(tid, names[tid])), ps & tp, 'birth_x', 2000, TIER[tid], minn=4)
+for y, ps in byear.items():
+    if y >= 1940: q('by_%d' % y, 'Wrestler born in %d' % y, ps, 'birth_y', 2000, 1, minn=5)
 # ---------- more question types (Dec 2026): repeat champions, cross-promotion champions, career spans ----------
 # repeat champions: "Won X at least N times" (counts every reign on the title's list)
 reigns = collections.defaultdict(collections.Counter)    # tid -> person -> reigns
@@ -295,9 +314,16 @@ def aliases(p):
 # make display names unique
 DN = {}
 seen = collections.Counter(display(p) for p in people)
+_top = {}
 for p in people:
     d = display(p)
-    DN[p] = d if seen[d] == 1 else '%s (%s)' % (d, strip_dab(p) if strip_dab(p) != d else p)
+    if d not in _top or info(p)[0] > info(_top[d])[0]: _top[d] = p      # the best-known person keeps the plain name
+for p in people:
+    d = display(p)
+    if seen[d] == 1 or _top[d] == p: DN[p] = d; continue
+    m = re.search(r'\(([^)]*)\)$', p)
+    tag = strip_dab(p) if strip_dab(p) != d else (re.sub(r'^(?:professional )?wrestler,?\s*', '', m.group(1)) if m else '')
+    DN[p] = '%s (%s)' % (d, tag or 'other')
 
 # ---------- difficulty & rarity ----------
 def difficulty(x):
@@ -324,7 +350,7 @@ def ease(x):
     yr = x['year'] or 2000
     recency = 1.0 if yr >= 1997 else 0.85 if yr >= 1985 else 0.7
     k = {'title': 1.0, 'event': 1.0, 'rumble': 1.0, 'event_dec': 1.05, 'hof': 1.05, 'birth': 0.95,
-         'title_dec': 0.95, 'hof_class': 0.85, 'pair': 0.85, 'birth_x': 0.85, 'multi': 0.85}.get(x['kind'], 1)
+         'title_dec': 0.95, 'hof_class': 0.85, 'pair': 0.85, 'birth_x': 0.85, 'multi': 0.85, 'birth_y': 0.6}.get(x['kind'], 1)
     return sum(top) / 6 * recency * k * (1 if x['tier'] <= 2 else 0.85)
 final = []
 for x in Q:
