@@ -163,6 +163,87 @@ for pl, ps in places.items():
     for g, gp in groups.items():
         q('bx_%s_%s' % (slug, g), 'Born in %s %s' % (pl, gname[g]), ps & gp, 'birth_x', 2000, 1, minn=4)
 
+# ---------- more question types (Dec 2026): repeat champions, cross-promotion champions, career spans ----------
+# repeat champions: "Won X at least N times" (counts every reign on the title's list)
+reigns = collections.defaultdict(collections.Counter)    # tid -> person -> reigns
+SINGLES = {'wwe', 'whc02', 'whc23', 'univ', 'ic', 'euro', 'hardcore', 'wwomen', 'divas', 'wwomen16', 'wworld', 'nxt', 'nxtw',
+           'wcw', 'nwa', 'ecw', 'aew', 'aeww', 'tna', 'roh', 'tnt'}   # tag lists often name only the team, so their counts are unreliable
+for tid, d in COL['titles'].items():
+    if tid not in SINGLES: continue
+    for r in d['r']:
+        if not r['y']: continue                                   # undated rows are the 'combined reigns' summary table
+        for p in set(filter(None, (canon(t) for t, x in r['p']))): reigns[tid][p] += 1
+SHORT = {'whc02': 'the World Heavyweight Championship (2002–2013)', 'wwomen': "the original WWE Women's Championship",
+         'wwomen16': "the Raw Women's Championship (2016 version)", 'wworld': "the SmackDown Women's Championship (2016 version)",
+         'tna': 'the TNA World Championship'}
+for tid, cnt in reigns.items():
+    for nmin in (3, 5, 8, 10):
+        ps = {p for p, c in cnt.items() if c >= nmin}
+        if 4 <= len(ps) <= 60:
+            q('mr_%s_%d' % (tid, nmin), 'Won %s at least %d times' % (SHORT.get(tid, names[tid]), nmin), ps, 'multi', 2000, TIER[tid])
+# champions in more than one company
+PROMO = {'WWE': ['wwe', 'whc02', 'whc23', 'univ', 'ic', 'wtt', 'wwett', 'rawtt', 'euro', 'hardcore', '247', 'wwomen', 'divas',
+                 'wwomen16', 'wworld', 'wtag', 'wic', 'wus', 'nxt', 'nxtw', 'nxtna', 'nxttt'],
+         'WCW': ['wcw', 'wcwtv', 'wcwcw', 'wcwtt'], 'ECW': ['ecwtv', 'ecwtt'], 'AEW': ['aew', 'aeww', 'tnt', 'tbs', 'aewtt', 'aewint', 'trios'],
+         'TNA': ['tna', 'xdiv', 'ko'], 'ROH': ['roh']}
+WORLD = {'WWE': ['wwe', 'whc02', 'whc23', 'univ', 'wwomen16', 'wworld'], 'WCW': ['wcw'], 'AEW': ['aew', 'aeww'], 'TNA': ['tna', 'ko'],
+         'ROH': ['roh'], 'NWA': ['nwa'], 'NJPW': ['iwgp']}
+held = lambda ids: set().union(*[title_people.get(t, set()) for t in ids]) if ids else set()
+pc = {k: held(v) for k, v in PROMO.items()}; wc = {k: held(v) for k, v in WORLD.items()}
+for a, b in itertools.combinations(PROMO, 2):
+    q('xp_%s_%s' % (a.lower(), b.lower()), 'Held a championship in both %s and %s' % (a, b), pc[a] & pc[b], 'pair', 2005, 2, minn=4)
+for a, b in itertools.combinations(WORLD, 2):
+    q('xw_%s_%s' % (a.lower(), b.lower()), 'Held a world title in both %s and %s' % (a, b), wc[a] & wc[b], 'pair', 2005, 1, minn=4)
+for trio in (('WWE', 'WCW', 'ECW'), ('WWE', 'AEW', 'TNA'), ('WWE', 'WCW', 'TNA'), ('WWE', 'AEW', 'ROH')):
+    q('x3_' + '_'.join(t.lower() for t in trio), 'Held a championship in %s, %s and %s' % trio, pc[trio[0]] & pc[trio[1]] & pc[trio[2]], 'pair', 2005, 2, minn=4)
+# career spans and big-event regulars
+SERIES = {'WrestleMania': 'wm', 'SummerSlam': 'ss', 'Survivor Series': 'sv', 'Starrcade': 'sc', 'Royal Rumble': 'rre'}
+appear_ev = collections.defaultdict(lambda: collections.defaultdict(set))   # series -> person -> years
+for eid, e in COL['events'].items():
+    if e['kind'] != 'card': continue
+    nm = e['name']
+    ser = 'WrestleMania' if eid.startswith('wm') else next((k for k in SERIES if k in nm), None)
+    if not ser: continue
+    yr = 1984 + int(eid[2:]) if eid.startswith('wm') else int(re.search(r'(19|20)\d\d', nm).group(0))
+    for t, x in e['p']:
+        c = canon(t)
+        if c: appear_ev[ser][c].add(yr)
+for t in rr_dec: pass
+rr_years = collections.defaultdict(set)
+for eid, e in COL['events'].items():
+    if e['kind'] == 'rumble_m':
+        yr = int(re.search(r'(19|20)\d\d', e['name']).group(0))
+        for t, x in e['p']:
+            c = canon(t)
+            if c: rr_years[c].add(yr)
+def span_q(prefix, label, years_by_p, kind_year):
+    for nd in (3, 4):
+        ps = {p for p, ys in years_by_p.items() if len({y // 10 for y in ys}) >= nd}
+        q('%s_dec%d' % (prefix, nd), '%s in %s different decades' % (label, 'three' if nd == 3 else 'four'), ps, 'pair', kind_year, 1, minn=4)
+span_q('wmspan', 'Wrestled at WrestleMania', appear_ev['WrestleMania'], 2000)
+span_q('rrspan', "Entered a men's Royal Rumble match", rr_years, 2000)
+for nmin in (10, 15, 20):
+    q('wmn_%d' % nmin, 'Wrestled at %d or more WrestleManias' % nmin, {p for p, ys in appear_ev['WrestleMania'].items() if len(ys) >= nmin}, 'multi', 2000, 1, minn=4, maxn=80)
+for nmin in (10, 15):
+    q('rrn_%d' % nmin, "Entered %d or more men's Royal Rumble matches" % nmin, {p for p, ys in rr_years.items() if len(ys) >= nmin}, 'multi', 2000, 1, minn=4, maxn=80)
+for ser in ('SummerSlam', 'Survivor Series', 'Starrcade'):
+    bydec = collections.defaultdict(set)
+    for p, ys in appear_ev[ser].items():
+        for y in ys: bydec[y // 10 * 10].add(p)
+    for dec, ps in bydec.items():
+        q('%sd_%d' % (SERIES[ser], dec), 'Wrestled at %s in the %ds' % (ser, dec), ps, 'event_dec', dec + 5, 1 if ser != 'Starrcade' else 2)
+    for nmin in (5, 10):
+        q('%sn_%d' % (SERIES[ser], nmin), 'Wrestled at %d or more %s events' % (nmin, ser), {p for p, ys in appear_ev[ser].items() if len(ys) >= nmin}, 'multi', 2000, 1, minn=4, maxn=80)
+aewppv = set()
+for eid, e in COL['events'].items():
+    if e['kind'] == 'card' and re.match(r'(All In|Double or Nothing)', e['name']):
+        aewppv |= {c for c in (canon(t) for t, x in e['p']) if c}
+wmset, scset, ssset, svset = (set(appear_ev[k]) for k in ('WrestleMania', 'Starrcade', 'SummerSlam', 'Survivor Series'))
+q('ev_wm_sc', 'Wrestled at both WrestleMania and Starrcade', wmset & scset, 'pair', 1995, 1, minn=4)
+q('ev_wm_aew', 'Wrestled at both WrestleMania and an AEW All In or Double or Nothing', wmset & aewppv, 'pair', 2015, 1, minn=4)
+q('ev_sc_aew', 'Wrestled at both Starrcade and an AEW All In or Double or Nothing', scset & aewppv, 'pair', 2010, 2, minn=4)
+q('ev_hof_sc', 'WWE Hall of Famer who wrestled at Starrcade', hof_all & scset, 'pair', 1995, 1, minn=4)
+
 # ---------- fame & names ----------
 appear = collections.Counter(p for x in Q for p in x['p'])
 people = sorted(appear)
@@ -184,6 +265,7 @@ def display(p):
     c = texts.get(p)
     if c:
         best = c.most_common(1)[0][0]
+        if re.fullmatch(r'#\d+', best): return strip_dab(p)          # 'Doom #1' style link text
         full = strip_dab(p)
         # "Luke" -> "Bushwhacker Luke", "Bradshaw" -> "John Bradshaw Layfield"
         if best != full and re.search(r'\b%s\b' % re.escape(best), full) and len(full.split()) - len(best.split()) <= 2:
@@ -242,7 +324,7 @@ def ease(x):
     yr = x['year'] or 2000
     recency = 1.0 if yr >= 1997 else 0.85 if yr >= 1985 else 0.7
     k = {'title': 1.0, 'event': 1.0, 'rumble': 1.0, 'event_dec': 1.05, 'hof': 1.05, 'birth': 0.95,
-         'title_dec': 0.95, 'hof_class': 0.85, 'pair': 0.85, 'birth_x': 0.85}.get(x['kind'], 1)
+         'title_dec': 0.95, 'hof_class': 0.85, 'pair': 0.85, 'birth_x': 0.85, 'multi': 0.85}.get(x['kind'], 1)
     return sum(top) / 6 * recency * k * (1 if x['tier'] <= 2 else 0.85)
 final = []
 for x in Q:
