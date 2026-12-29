@@ -49,6 +49,26 @@ def info(t):
     return 5, t
 
 texts = collections.defaultdict(collections.Counter)   # canonical -> link texts used
+# Links to a team or character page instead of a person. The card text names the person, so credit them.
+W['Ron Harris (Harris Brothers)'] = {'links': 12, 'label': 'Ron Harris'}       # Skull / Puke / Creative Control (Harris Brothers have no solo pages)
+W['Don Harris (Harris Brothers)'] = {'links': 12, 'label': 'Don Harris'}       # 8-Ball / Droz-era DOA / Creative Control
+PIPED = {('The Harris Brothers', 'Skull'): 'Ron Harris (Harris Brothers)', ('The Harris Brothers', '8-Ball'): 'Don Harris (Harris Brothers)',
+         ('The Harris Brothers', '8-ball'): 'Don Harris (Harris Brothers)', ('The Harris Brothers', 'Ron Harris'): 'Ron Harris (Harris Brothers)',
+         ('The Harris Brothers', 'Don Harris'): 'Don Harris (Harris Brothers)', ('The Harris Brothers', 'Ron'): 'Ron Harris (Harris Brothers)',
+         ('The Harris Brothers', 'Don'): 'Don Harris (Harris Brothers)'}
+CHAR = {'Doink the Clown': 'Matt Borne'}                                  # character page; "Doink" is the answer people give
+def expand(target, text):
+    """one link -> [(target, text)] for the people it stands for"""
+    if (target, text.strip()) in PIPED: return [(PIPED[(target, text.strip())], text.strip())]
+    if canon(target): return [(target, text)]
+    if target in CHAR: return [(CHAR[target], text)]
+    base = re.sub(r'\s*\([^)]*\)$', '', target)
+    if re.search(r'\band\b', base) and not base.startswith('The '):    # "Kevin Owens and Sami Zayn", "Edge and Christian"
+        parts = [p.strip() for p in re.split(r',\s*|\s+and\s+', base) if p.strip()]
+        got = [(p, p) for p in parts if canon(p)]
+        if len(got) == len(parts): return got
+    return [(target, text)]
+
 def add(target, text, w=1):
     c = canon(target)
     if not c: return None
@@ -68,7 +88,7 @@ title_people = {}
 for tid, d in COL['titles'].items():
     allp, bydec = set(), collections.defaultdict(set)
     for r in d['r']:
-        ps = [add(t, x) for t, x in r['p']]
+        ps = [add(t2, x2) for t, x in r['p'] for t2, x2 in expand(t, x)]
         for p in ps:
             if not p: continue
             allp.add(p)
@@ -93,7 +113,7 @@ for a, b in itertools.combinations(major, 2):
 wm_all, wm_dec, rr_dec = set(), collections.defaultdict(set), collections.defaultdict(set)
 for eid, e in COL['events'].items():
     # names from WCW/ECW/TNA/AEW-only shows only count when WWE pages never name the person (keeps 'Mr. Kennedy', not 'Mr. Anderson')
-    ps = set(add(t, x, 0.001 if eid.startswith('x') and e['tier'] == 3 else 1) for t, x in e['p'])
+    ps = set(add(t2, x2, 0.001 if eid.startswith('x') and e['tier'] == 3 else 1) for t, x in e['p'] for t2, x2 in expand(t, x))
     ps.discard(None)
     m = re.search(r'(19|20)\d\d', e['name'])
     year = int(m.group(0)) if m else None
@@ -128,7 +148,7 @@ for h in H:
         if h['cat'] != 'Legacy': hof_cls[h['y']].add(c)
 q('hof_all', 'Inducted into the WWE Hall of Fame', hof_all, 'hof', 2000, 1)
 for y, ps in hof_cls.items():
-    q('hof_%d' % y, 'WWE Hall of Fame class of %d' % y, ps, 'hof_class', y, 1, minn=4)
+    q('hof_%d' % y, 'Wrestler in the WWE Hall of Fame class of %d' % y, ps, 'hof_class', y, 1, minn=4)
 for d, ps in hof_dec.items():
     q('hofd_%d' % d, 'Inducted into the WWE Hall of Fame in the %ds' % d, ps, 'hof', d + 5, 1)
 
@@ -144,7 +164,8 @@ for x in Q:
 # birthplace (Wikidata)
 B = json.load(open('raw/birth.json'))
 # Corrections where Wikidata's birthplace is wrong (checked against Wikipedia; reported by players)
-BIRTH_FIX = {'Ken Anderson (wrestler)': {'country': 'United States', 'state': 'Wisconsin'}}  # Mr. Kennedy: Wisconsin Rapids, WI
+BIRTH_FIX = {'Ken Anderson (wrestler)': {'country': 'United States', 'state': 'Wisconsin'},
+             'R-Truth': {'country': 'United States', 'state': 'North Carolina'}}   # Wikidata says Georgia; Wikipedia: Charlotte, NC  # Mr. Kennedy: Wisconsin Rapids, WI
 for _p, _v in BIRTH_FIX.items(): B[_p] = {**B.get(_p, {}), **_v}
 allpeople = set(p for x in Q for p in x['p'])
 groups = {'hof': hof_all, 'wm': wm_all, 'rr': set().union(*rr_dec.values()) if rr_dec else set(),
