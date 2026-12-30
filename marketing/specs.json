@@ -1,34 +1,28 @@
 {
- "j01_ppv": {
+ "j05_ppv": {
   "type": "ppv",
   "clues": [
-   ["Shawn Michaels vs. Chris Jericho", ""],
-   ["Team Angle (c) vs. Rhyno and Chris Benoit vs. Los Guerreros", "Triple threat tag team match for the WWE Tag Team Championship"],
-   ["Brock Lesnar vs. Kurt Angle (c)", ""]
+   ["Drew McIntyre (c) vs. Dolph Ziggler", ""],
+   ["Cesaro and Shinsuke Nakamura vs. The New Day (c)", "Tables match for the tag team titles"],
+   ["Bray Wyatt vs. Braun Strowman", "Wyatt Swamp Fight"]
   ]
  },
- "j02_daily": {
-  "type": "daily",
-  "title": "CAN YOU GO 7 FOR 7?",
-  "question": "7 rounds. 35 seconds each. Name wrestlers, get the 1‑2‑3.",
-  "sub": "Post your score and tag @RopeBreakio"
- },
- "j03_ppv": {
-  "type": "ppv",
-  "clues": [
-   ["AJ Lee (c) vs. Natalya", "For the WWE Divas Championship"],
-   ["Cody Rhodes and Goldust (c) vs. Big Show and Rey Mysterio vs. The Real Americans vs. RybAxel", "Fatal four-way tag team elimination match for the WWE Tag Team Championship"],
-   ["Randy Orton (WWE) vs. John Cena (World)", "To unify the WWE Championship and World Heavyweight Championship"]
-  ]
- },
- "j04_smark": {
+ "j06_trivia": {
   "type": "q",
-  "theme": "sm",
-  "title": "SMARK CHALLENGE",
-  "chip": "SMARK",
+  "theme": "dy",
+  "title": "TRIVIA NIGHT",
+  "chip": "DAILY",
   "label": "NAME ONE WRESTLER WHO...",
-  "question": "Held both the WWE Championship and the AEW World Championship",
-  "sub": "Only 4 answers. How many can you get?",
-  "pills": ["HARD MODE", "4 ANSWERS"]
+  "question": "Held the United States Championship",
+  "sub": "109 answers. One of them is Logan Paul.",
+  "pills": ["35 SEC", "3 MISSES", "GET THE 1-2-3"]
+ },
+ "j07_ppv": {
+  "type": "ppv",
+  "clues": [
+   ["The Godwinns vs. The New Blackjacks", ""],
+   ["Hunter Hearst Helmsley vs. Mankind", ""],
+   ["The Hart Foundation vs. Stone Cold Steve Austin, Ken Shamrock, Goldust and The Legion of Doom", "10-man tag team match"]
+  ]
  }
 }

@@ -8,7 +8,9 @@
   "Day 1 (2022)",
   "Armageddon (1999)",
   "WrestleMania XIX (2003)",
-  "TLC: Tables, Ladders & Chairs (2013)"
+  "TLC: Tables, Ladders & Chairs (2013)",
+  "The Horror Show at Extreme Rules (2020)",
+  "In Your House: Canadian Stampede (1997)"
  ],
  "questions_posted": [
   "Held both the WWE Championship and the Intercontinental title",
@@ -20,9 +22,10 @@
   "Held the WCW World Heavyweight Championship",
   "Wrestler born in Ireland",
   "Held the ECW World Heavyweight Championship",
-  "Held both the WWE Championship and the AEW World Championship"
+  "Held both the WWE Championship and the AEW World Championship",
+  "Held the United States Championship (WWE/WCW)"
  ],
- "pending_reveal": null,
+ "pending_reveal": "In Your House: Canadian Stampede (1997)",
  "chain": [
   {
    "date": "2026-12-16",
@@ -330,6 +333,48 @@
    "slot": "morning",
    "kind": "answers",
    "question_id": "tp_wwe_aew"
+  },
+  {
+   "date": "2027-01-05",
+   "slot": "evening",
+   "kind": "ppv_teaser",
+   "ref": "The Horror Show at Extreme Rules (2020)",
+   "status": "scheduled"
+  },
+  {
+   "date": "2027-01-06",
+   "slot": "morning",
+   "kind": "ppv_nudge",
+   "ref": "The Horror Show at Extreme Rules (2020)"
+  },
+  {
+   "date": "2027-01-06",
+   "slot": "evening",
+   "kind": "reveal+trivia",
+   "ref": "The Horror Show at Extreme Rules (2020)",
+   "question_id": "t_us",
+   "question": "Held the United States Championship (WWE/WCW)",
+   "status": "scheduled",
+   "note": "109 answers; hook: one of them is Logan Paul"
+  },
+  {
+   "date": "2027-01-07",
+   "slot": "morning",
+   "kind": "answers",
+   "question_id": "t_us"
+  },
+  {
+   "date": "2027-01-07",
+   "slot": "evening",
+   "kind": "ppv_teaser",
+   "ref": "In Your House: Canadian Stampede (1997)",
+   "status": "scheduled"
+  },
+  {
+   "date": "2027-01-08",
+   "slot": "morning",
+   "kind": "ppv_nudge",
+   "ref": "In Your House: Canadian Stampede (1997)"
   }
  ]
 }
