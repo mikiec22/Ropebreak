@@ -238,14 +238,15 @@
    "ref": "Day 1 (2022)",
    "question_id": "b_ireland",
    "question": "Wrestler born in Ireland",
-   "status": "scheduled",
+   "status": "sent",
    "note": "6 answers"
   },
   {
    "date": "2026-12-30",
    "slot": "morning",
    "kind": "answers",
-   "question_id": "b_ireland"
+   "question_id": "b_ireland",
+   "status": "sent"
   },
   {
    "date": "2026-12-30",
