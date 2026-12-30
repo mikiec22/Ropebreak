@@ -24,3 +24,25 @@ if __name__=='__main__':
         print('batch',i,export(todo[i:i+40]),flush=True); time.sleep(5)
     miss=[t for t in titles if not os.path.exists(cache_raw(t))]
     print('missing',len(miss),miss[:20])
+
+
+def read_page(pg, red=None, hops=0):
+    """Cached wikitext for pg, following redirects. A redirect to 'Page#Section' returns only that section,
+    so e.g. 'Saturday Night's Main Event XL' doesn't pull in every SNME since 1985."""
+    import os, re
+    p = cache_raw(pg)                            # the page's own file keeps the '#Section' part; redirects.json drops it
+    if not os.path.exists(p):
+        pg = (red or {}).get(pg, pg); p = cache_raw(pg)
+        if not os.path.exists(p): return None
+    t = open(p, encoding='utf-8').read()
+    m = re.match(r'\s*#REDIRECT\s*:?\s*\[\[([^\]#|]+)(?:#([^\]|]+))?', t, flags=re.I)
+    if not m or hops >= 3: return t
+    from urllib.parse import unquote
+    t2 = read_page(unquote(m.group(1)).replace('_', ' ').strip(), red, hops + 1)
+    if t2 is None or not m.group(2): return t2
+    anchor = unquote(m.group(2)).strip().replace('_', ' ')
+    h = re.search(r'^(=+)\s*' + re.escape(anchor) + r'\s*\1\s*$', t2, flags=re.M)
+    if not h: return None                        # section gone: better no data than the whole page
+    lvl = len(h.group(1))
+    nxt = re.search(r'^={1,%d}[^=].*?={1,%d}\s*$' % (lvl, lvl), t2[h.end():], flags=re.M)
+    return t2[h.start(): h.end() + (nxt.start() if nxt else len(t2))]

@@ -5,12 +5,8 @@ from parse_wt import results, rumble
 from parse_titles import reigns
 from export import cache_raw
 RED=json.load(open('raw/redirects.json'))
-def wt(pg,hops=0):
-    pg=RED.get(pg,pg); p=cache_raw(pg)
-    if not os.path.exists(p): return None
-    t=open(p,encoding='utf-8').read()
-    m=re.match(r'\s*#REDIRECT\s*\[\[([^\]#|]+)',t,flags=re.I)   # follow "List of X" -> "X#Reigns" redirects
-    return wt(m.group(1).strip(),hops+1) if m and hops<3 else t
+from export import read_page
+def wt(pg,hops=0): return read_page(pg, RED)
 ev={}
 for eid,name,pg,kind,tier in EVENTS:
     t=wt(pg)

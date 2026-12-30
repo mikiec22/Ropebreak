@@ -2,7 +2,7 @@
 import json, re, os, math
 from parse_wt import strip_refs, LINK
 from parse_wt_titles import sortname_to_link
-from export import cache_raw
+from export import cache_raw, read_page
 
 E = json.load(open('raw/ppv_list.json'))
 RED = json.load(open('raw/redirects.json'))
@@ -110,9 +110,9 @@ GIVE = {'Royal Rumble': r'royal rumble', 'Elimination Chamber': r'elimination ch
 
 events = []
 for e in E:
-    p = cache_raw(RED.get(e['page'], e['page']))
-    if not os.path.exists(p): continue
-    ms = [m for m in matches(open(p, encoding='utf-8').read()) if m['m'] or m['s']]
+    t = read_page(e['page'], RED)                 # section-aware: 'SNME XL' -> just its section of the SNME article
+    if not t: continue
+    ms = [m for m in matches(t) if m['m'] or m['s']]
     if len(ms) < 3: continue
     series, alts = series_of(e['name'])
     give = re.compile(GIVE.get(series, re.escape(series.lower())), re.I)

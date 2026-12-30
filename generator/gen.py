@@ -165,7 +165,8 @@ for x in Q:
 B = json.load(open('raw/birth.json'))
 # Corrections where Wikidata's birthplace is wrong (checked against Wikipedia; reported by players)
 BIRTH_FIX = {'Ken Anderson (wrestler)': {'country': 'United States', 'state': 'Wisconsin'},
-             'R-Truth': {'country': 'United States', 'state': 'North Carolina'}}   # Wikidata says Georgia; Wikipedia: Charlotte, NC  # Mr. Kennedy: Wisconsin Rapids, WI
+             'R-Truth': {'country': 'United States', 'state': 'North Carolina'},
+             'Jonathan Coachman': {'country': 'United States', 'state': 'Kansas'}}   # Wikidata says Georgia; Wikipedia: Charlotte, NC  # Mr. Kennedy: Wisconsin Rapids, WI
 for _p, _v in BIRTH_FIX.items(): B[_p] = {**B.get(_p, {}), **_v}
 allpeople = set(p for x in Q for p in x['p'])
 groups = {'hof': hof_all, 'wm': wm_all, 'rr': set().union(*rr_dec.values()) if rr_dec else set(),
