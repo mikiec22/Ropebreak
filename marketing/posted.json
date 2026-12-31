@@ -256,13 +256,14 @@
    "slot": "evening",
    "kind": "ppv_teaser",
    "ref": "Armageddon (1999)",
-   "status": "scheduled"
+   "status": "sent"
   },
   {
    "date": "2026-12-31",
    "slot": "morning",
    "kind": "ppv_nudge",
-   "ref": "Armageddon (1999)"
+   "ref": "Armageddon (1999)",
+   "status": "sent"
   },
   {
    "date": "2026-12-31",
