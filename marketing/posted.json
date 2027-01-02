@@ -287,13 +287,14 @@
    "slot": "evening",
    "kind": "ppv_teaser",
    "ref": "WrestleMania XIX (2003)",
-   "status": "scheduled"
+   "status": "sent"
   },
   {
    "date": "2027-01-02",
    "slot": "morning",
    "kind": "ppv_nudge",
-   "ref": "WrestleMania XIX (2003)"
+   "ref": "WrestleMania XIX (2003)",
+   "status": "sent"
   },
   {
    "date": "2027-01-02",
